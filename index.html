@@ -63,13 +63,8 @@
       --white: #FFFFFF;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: auto;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
 
     body {
       background-color: var(--bg);
@@ -114,10 +109,7 @@
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    .brutal-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .brutal-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .brutal-input {
       border: 3px solid var(--ink);
@@ -137,26 +129,15 @@
       width: max-content;
       animation: marquee-scroll 26s linear infinite;
     }
-
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
+    .marquee-track:hover { animation-play-state: paused; }
     @keyframes marquee-scroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-      border-left: 2px solid var(--ink);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--ink);
-    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); border-left: 2px solid var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--ink); }
 
     .platform-chip {
       border: 2px solid var(--ink);
@@ -263,7 +244,6 @@
             Satu tautan untuk TikTok, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud. Diproses via server privat dengan enkripsi stream agar cepat, bersih, dan bebas iklan pop-up.
           </p>
 
-          <!-- Quick Stats Row -->
           <div class="grid grid-cols-3 gap-3 pt-2">
             <div class="brutal-box-sm p-3 bg-white">
               <div class="font-mono-tech text-xs text-neutral-600 uppercase">Platform</div>
@@ -295,7 +275,6 @@
               </span>
             </div>
 
-            <!-- Platform Detector Chips -->
             <div id="platformChips" class="flex flex-wrap gap-2 mb-5">
               <span data-plat="tiktok" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">TikTok</span>
               <span data-plat="instagram" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Instagram</span>
@@ -307,7 +286,6 @@
               <span data-plat="universal" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Universal</span>
             </div>
 
-            <!-- URL Form -->
             <form id="extractForm" class="space-y-4">
               <div class="relative">
                 <input
@@ -334,7 +312,6 @@
               </button>
             </form>
 
-            <!-- Quick Sample URLs -->
             <div class="mt-4 pt-4 border-t-2 border-dashed border-[#0D0D0D]">
               <div class="font-mono-tech text-[11px] uppercase text-neutral-600 mb-2 font-bold">Uji Cepat (Contoh Tautan):</div>
               <div class="flex flex-wrap gap-2">
@@ -347,7 +324,6 @@
               </div>
             </div>
 
-            <!-- Loading State -->
             <div id="loadingBox" class="hidden mt-6 p-4 border-[2.5px] border-[#0D0D0D] bg-[#FFE600]">
               <div class="flex items-center justify-between font-mono-tech text-xs font-bold uppercase mb-2">
                 <span id="loadingStatusText">MENGHUBUNGKAN KE AMBADER ENGINE...</span>
@@ -358,7 +334,6 @@
               </div>
             </div>
 
-            <!-- Error State -->
             <div id="errorBox" class="hidden mt-6 p-4 border-[2.5px] border-[#0D0D0D] bg-[#FF4D00] text-white">
               <div class="flex items-start gap-3">
                 <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5"></i>
@@ -369,7 +344,6 @@
               </div>
             </div>
 
-            <!-- Result Container -->
             <div id="resultBox" class="hidden mt-6 pt-6 border-t-[3px] border-[#0D0D0D]">
               <div class="flex flex-col sm:flex-row gap-4 mb-5">
                 <div id="thumbWrap" class="w-full sm:w-44 h-36 shrink-0 border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] bg-[#0D0D0D] overflow-hidden relative flex items-center justify-center">
@@ -388,7 +362,6 @@
                 </div>
               </div>
 
-              <!-- Format Options -->
               <div class="mb-4">
                 <div class="font-mono-tech text-xs font-bold uppercase mb-2 flex items-center justify-between">
                   <span>Pilih Kualitas &amp; Format:</span>
@@ -397,7 +370,6 @@
                 <div id="formatList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
               </div>
 
-              <!-- Action Buttons -->
               <div class="flex flex-col sm:flex-row gap-3 pt-2">
                 <button id="downloadSelectedBtn" type="button" class="brutal-btn flex-1 bg-[#00E572] py-3.5 px-5 font-bold text-sm sm:text-base uppercase flex items-center justify-center gap-2">
                   <i data-lucide="download" class="w-5 h-5"></i>
@@ -517,9 +489,9 @@
             <div class="w-11 h-11 bg-[#FFE600] border-[2.5px] border-[#0D0D0D] flex items-center justify-center mb-4">
               <i data-lucide="key-round" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-xl uppercase mb-2">HMAC + Anti-Replay</h3>
+            <h3 class="font-bold text-xl uppercase mb-2">Zero-Secret Browser</h3>
             <p class="text-sm text-neutral-700 leading-relaxed">
-              Setiap permintaan ke AmbaDer Engine ditandatangani dengan HMAC-SHA256, jendela waktu singkat, dan nonce sekali pakai agar request hasil sniff langsung ditolak.
+              Kunci penandatanganan HMAC-SHA256 dan endpoint engine disimpan penuh di sisi server, sehingga tidak pernah terlihat di DevTools browser.
             </p>
           </div>
 
@@ -606,19 +578,13 @@
     (function () {
       'use strict';
 
-      // ============================================================
-      // INTERNAL ENGINE CONFIG (Tidak ditampilkan di UI)
-      // Catatan deploy: Isi _EP dan _SK saat deploy ke Vercel (ambader.web.id)
-      // ============================================================
+      // ZERO-SECRET IN BROWSER:
+      // Di domain produksi (ambader.web.id), browser memanggil /api/extract (Vercel Serverless)
+      // sehingga API_SIGNING_SECRET dan URL backend tidak pernah ada di kode frontend.
       const _IS_PROD =
         window.location.hostname === 'ambader.web.id' ||
-        window.location.hostname === 'www.ambader.web.id';
-
-      const _CFG = Object.freeze({
-        _EP: 'https://api.ambader.web.id',
-        _SK: 'ganti_dengan_random_hex_64_karakter_yang_sama_dengan_frontend',
-        DEMO: !_IS_PROD,
-      });
+        window.location.hostname === 'www.ambader.web.id' ||
+        window.location.hostname.endsWith('.vercel.app');
 
       const state = {
         currentResult: null,
@@ -626,7 +592,6 @@
         history: [],
       };
 
-      // Safe localStorage read (validasi tipe array & field string)
       try {
         const savedHist = localStorage.getItem('ambader_history');
         if (savedHist) {
@@ -639,9 +604,6 @@
         }
       } catch (_) {}
 
-      // ============================================================
-      // INIT ICONS, LENIS, GSAP, MOTION
-      // ============================================================
       if (window.lucide) window.lucide.createIcons();
 
       let lenis = null;
@@ -702,17 +664,10 @@
         }
       }
 
-      // ============================================================
-      // SECURITY & XSS HELPERS
-      // ============================================================
       const $ = (id) => document.getElementById(id);
 
       function isSafeHttpUrl(val) {
         return typeof val === 'string' && /^https?:\/\//i.test(val.trim());
-      }
-
-      function isSafeRelativeApiPath(val) {
-        return typeof val === 'string' && /^\/api\/v1\/(stream|thumb)\?t=[A-Za-z0-9\-_%]+$/.test(val);
       }
 
       function showToast(msg) {
@@ -755,33 +710,6 @@
         tag.style.background = plat ? '#FFE600' : '#F4F1EA';
       }
 
-      // Web Crypto HMAC-SHA256 Request Signer
-      async function signRequest(method, path, bodyObj, secret) {
-        const ts = String(Date.now());
-        const nonceBytes = new Uint8Array(12);
-        crypto.getRandomValues(nonceBytes);
-        const nonce = Array.from(nonceBytes, (b) => b.toString(16).padStart(2, '0')).join('');
-
-        const enc = new TextEncoder();
-        const bodyStr = bodyObj ? JSON.stringify(bodyObj) : '';
-        const bodyHashBuf = await crypto.subtle.digest('SHA-256', enc.encode(bodyStr));
-        const bodyHash = Array.from(new Uint8Array(bodyHashBuf), (b) => b.toString(16).padStart(2, '0')).join('');
-
-        const payload = `${method.toUpperCase()}:${path}:${ts}:${nonce}:${bodyHash}`;
-        const key = await crypto.subtle.importKey(
-          'raw',
-          enc.encode(secret),
-          { name: 'HMAC', hash: 'SHA-256' },
-          false,
-          ['sign']
-        );
-        const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(payload));
-        const sig = Array.from(new Uint8Array(sigBuf), (b) => b.toString(16).padStart(2, '0')).join('');
-
-        return { ts, nonce, sig };
-      }
-
-      // Demo Extractor (saat preview di luar domain produksi)
       async function runDemoExtract(url) {
         await new Promise((r) => setTimeout(r, 850));
         const plat = detectPlatform(url) || 'universal';
@@ -793,9 +721,9 @@
             duration: '0:42',
             stats: { views: 184200, likes: 24500, comments: 612 },
             formats: [
-              { id: 'd1', label: 'MP4 No Watermark (HD)', type: 'video', ext: 'mp4', quality: '1080p', streamPath: '#demo-tt-hd' },
-              { id: 'd2', label: 'MP4 Standard', type: 'video', ext: 'mp4', quality: '720p', streamPath: '#demo-tt-sd' },
-              { id: 'd3', label: 'Audio Original (MP3)', type: 'audio', ext: 'mp3', quality: '128kbps', streamPath: '#demo-tt-mp3' },
+              { id: 'd1', label: 'MP4 No Watermark (HD)', type: 'video', ext: 'mp4', quality: '1080p', streamUrl: '#demo-tt-hd' },
+              { id: 'd2', label: 'MP4 Standard', type: 'video', ext: 'mp4', quality: '720p', streamUrl: '#demo-tt-sd' },
+              { id: 'd3', label: 'Audio Original (MP3)', type: 'audio', ext: 'mp3', quality: '128kbps', streamUrl: '#demo-tt-mp3' },
             ],
           },
           instagram: {
@@ -805,8 +733,8 @@
             duration: '0:28',
             stats: { likes: 9420, comments: 184 },
             formats: [
-              { id: 'd1', label: 'Video HD (MP4)', type: 'video', ext: 'mp4', quality: '1080p', streamPath: '#demo-ig-mp4' },
-              { id: 'd2', label: 'Cover Image (JPG)', type: 'image', ext: 'jpg', quality: 'Original', streamPath: '#demo-ig-jpg' },
+              { id: 'd1', label: 'Video HD (MP4)', type: 'video', ext: 'mp4', quality: '1080p', streamUrl: '#demo-ig-mp4' },
+              { id: 'd2', label: 'Cover Image (JPG)', type: 'image', ext: 'jpg', quality: 'Original', streamUrl: '#demo-ig-jpg' },
             ],
           },
           twitter: {
@@ -816,9 +744,9 @@
             duration: '0:55',
             stats: null,
             formats: [
-              { id: 'd1', label: 'Video 1080p MP4', type: 'video', ext: 'mp4', quality: '1080p', streamPath: '#demo-tw-1080' },
-              { id: 'd2', label: 'Video 720p MP4', type: 'video', ext: 'mp4', quality: '720p', streamPath: '#demo-tw-720' },
-              { id: 'd3', label: 'Audio MP3', type: 'audio', ext: 'mp3', quality: '128kbps', streamPath: '#demo-tw-mp3' },
+              { id: 'd1', label: 'Video 1080p MP4', type: 'video', ext: 'mp4', quality: '1080p', streamUrl: '#demo-tw-1080' },
+              { id: 'd2', label: 'Video 720p MP4', type: 'video', ext: 'mp4', quality: '720p', streamUrl: '#demo-tw-720' },
+              { id: 'd3', label: 'Audio MP3', type: 'audio', ext: 'mp3', quality: '128kbps', streamUrl: '#demo-tw-mp3' },
             ],
           },
           youtube: {
@@ -828,9 +756,9 @@
             duration: '3:32',
             stats: { views: 1240000, likes: 89200 },
             formats: [
-              { id: 'd1', label: 'Video 1080p (MP4)', type: 'video', ext: 'mp4', quality: '1080p', streamPath: '#demo-yt-1080' },
-              { id: 'd2', label: 'Video 720p (MP4)', type: 'video', ext: 'mp4', quality: '720p', streamPath: '#demo-yt-720' },
-              { id: 'd3', label: 'Audio (192kbps M4A)', type: 'audio', ext: 'm4a', quality: '192kbps', streamPath: '#demo-yt-m4a' },
+              { id: 'd1', label: 'Video 1080p (MP4)', type: 'video', ext: 'mp4', quality: '1080p', streamUrl: '#demo-yt-1080' },
+              { id: 'd2', label: 'Video 720p (MP4)', type: 'video', ext: 'mp4', quality: '720p', streamUrl: '#demo-yt-720' },
+              { id: 'd3', label: 'Audio (192kbps M4A)', type: 'audio', ext: 'm4a', quality: '192kbps', streamUrl: '#demo-yt-m4a' },
             ],
           },
           spotify: {
@@ -840,7 +768,7 @@
             duration: '3:18',
             stats: null,
             formats: [
-              { id: 'd1', label: 'Audio MP3 (320kbps)', type: 'audio', ext: 'mp3', quality: '320kbps', streamPath: '#demo-sp-mp3' },
+              { id: 'd1', label: 'Audio MP3 (320kbps)', type: 'audio', ext: 'mp3', quality: '320kbps', streamUrl: '#demo-sp-mp3' },
             ],
           },
           soundcloud: {
@@ -850,8 +778,8 @@
             duration: '2:45',
             stats: null,
             formats: [
-              { id: 'd1', label: 'Audio MP3 (Original)', type: 'audio', ext: 'mp3', quality: 'Original', streamPath: '#demo-sc-mp3' },
-              { id: 'd2', label: 'Audio OPUS (HQ)', type: 'audio', ext: 'opus', quality: 'HQ', streamPath: '#demo-sc-opus' },
+              { id: 'd1', label: 'Audio MP3 (Original)', type: 'audio', ext: 'mp3', quality: 'Original', streamUrl: '#demo-sc-mp3' },
+              { id: 'd2', label: 'Audio OPUS (HQ)', type: 'audio', ext: 'opus', quality: 'HQ', streamUrl: '#demo-sc-opus' },
             ],
           },
         };
@@ -864,16 +792,13 @@
             duration: '1:10',
             stats: null,
             formats: [
-              { id: 'd1', label: 'Video HD (MP4)', type: 'video', ext: 'mp4', quality: 'HD', streamPath: '#demo-uni-mp4' },
-              { id: 'd2', label: 'Audio (MP3)', type: 'audio', ext: 'mp3', quality: '128kbps', streamPath: '#demo-uni-mp3' },
+              { id: 'd1', label: 'Video HD (MP4)', type: 'video', ext: 'mp4', quality: 'HD', streamUrl: '#demo-uni-mp4' },
+              { id: 'd2', label: 'Audio (MP3)', type: 'audio', ext: 'mp3', quality: '128kbps', streamUrl: '#demo-uni-mp3' },
             ],
           }
         );
       }
 
-      // ============================================================
-      // SAFE DOM RENDERING (Zero innerHTML pada data dinamis -> Anti-XSS)
-      // ============================================================
       function renderResult(data) {
         state.currentResult = data;
         state.selectedFormatIdx = 0;
@@ -885,8 +810,8 @@
 
         const thumbImg = $('resultThumb');
         const thumbFb = $('resultThumbFallback');
-        if (data.thumbnail && !_CFG.DEMO && isSafeRelativeApiPath(data.thumbnail)) {
-          thumbImg.src = _CFG._EP + data.thumbnail;
+        if (_IS_PROD && isSafeHttpUrl(data.thumbnail)) {
+          thumbImg.src = data.thumbnail;
           thumbImg.classList.remove('hidden');
           thumbFb.classList.add('hidden');
         } else {
@@ -1033,9 +958,6 @@
         });
       }
 
-      // ============================================================
-      // EVENT LISTENERS
-      // ============================================================
       $('urlInput').addEventListener('input', (e) => {
         const val = e.target.value.trim();
         $('clearBtn').classList.toggle('hidden', !val);
@@ -1096,26 +1018,16 @@
 
         try {
           let data;
-          if (_CFG.DEMO) {
+          if (!_IS_PROD) {
             $('loadingStatusText').textContent = 'MEMPROSES MEDIA DI AMBADER ENGINE...';
             data = await runDemoExtract(url);
           } else {
-            $('loadingStatusText').textContent = 'MENGIRIM REQUEST TERENKRIPSI (HMAC)...';
-            const endpointPath = '/api/v1/extract';
-            const bodyObj = { url };
-            const { ts, nonce, sig } = await signRequest('POST', endpointPath, bodyObj, _CFG._SK);
-
-            const res = await fetch(`${_CFG._EP}${endpointPath}`, {
+            $('loadingStatusText').textContent = 'MENGHUBUNGKAN KE AMBADER ENGINE...';
+            const res = await fetch('/api/extract', {
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'X-Amba-Timestamp': ts,
-                'X-Amba-Nonce': nonce,
-                'X-Amba-Signature': sig,
-              },
-              body: JSON.stringify(bodyObj),
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url }),
             });
-
             const json = await res.json();
             if (!res.ok || !json.success) {
               throw new Error(json.error || `HTTP ${res.status}`);
@@ -1141,19 +1053,18 @@
         const fmt = state.currentResult.formats[state.selectedFormatIdx];
         if (!fmt) return;
 
-        if (_CFG.DEMO) {
+        if (!_IS_PROD) {
           showToast(`Siap mengunduh ${String(fmt.label)} (Preview Mode).`);
           return;
         }
 
-        if (!isSafeRelativeApiPath(fmt.streamPath)) {
+        if (!isSafeHttpUrl(fmt.streamUrl)) {
           showToast('Tautan unduhan tidak valid');
           return;
         }
 
-        const fullStreamUrl = _CFG._EP + fmt.streamPath;
         const a = document.createElement('a');
-        a.href = fullStreamUrl;
+        a.href = fmt.streamUrl;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         document.body.appendChild(a);
@@ -1165,9 +1076,9 @@
       $('copyLinkBtn').addEventListener('click', async () => {
         if (!state.currentResult?.formats?.length) return;
         const fmt = state.currentResult.formats[state.selectedFormatIdx];
-        const urlToCopy = _CFG.DEMO
+        const urlToCopy = !_IS_PROD
           ? `https://ambader.web.id/#media-${String(fmt.id || 'ready')}`
-          : (isSafeRelativeApiPath(fmt.streamPath) ? _CFG._EP + fmt.streamPath : '');
+          : (isSafeHttpUrl(fmt.streamUrl) ? fmt.streamUrl : '');
 
         if (!urlToCopy) return;
 
