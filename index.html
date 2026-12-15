@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="sIrywZt7ZKsoIZS69aCL2H1kGO3jrcW90smOJI6tCx8" />
-  <title>AMBADER® — All-Platform Media Downloader | by xs0ciety HUB</title>
+  <title>AmbaDer — All-Platform Media Downloader | by xs0ciety</title>
   <meta name="description" content="AmbaDer adalah web downloader all-platform gratis dan cepat untuk TikTok tanpa watermark, Instagram Reels, X/Twitter, YouTube, Facebook, Spotify, dan SoundCloud. Dikembangkan oleh xs0ciety HUB." />
   <meta name="keywords" content="AmbaDer, ambader.web.id, downloader all platform, tiktok downloader no watermark, instagram reels downloader, youtube downloader, spotify mp3 downloader, soundcloud downloader, twitter video downloader, xs0ciety HUB" />
   <meta name="author" content="xs0ciety HUB" />
@@ -13,21 +13,21 @@
   <link rel="canonical" href="https://ambader.web.id/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AMBADER®" />
-  <meta property="og:title" content="AMBADER® — All-Platform Media Downloader" />
+  <meta property="og:site_name" content="AmbaDer" />
+  <meta property="og:title" content="AmbaDer — All-Platform Media Downloader | by xs0ciety" />
   <meta property="og:description" content="Unduh video & audio dari TikTok tanpa watermark, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud dengan cepat dan aman." />
   <meta property="og:url" content="https://ambader.web.id/" />
   <meta property="og:locale" content="id_ID" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AMBADER® — All-Platform Media Downloader" />
+  <meta name="twitter:title" content="AmbaDer — All-Platform Media Downloader | by xs0ciety" />
   <meta name="twitter:description" content="Satu tautan untuk unduh media dari semua platform populer. Cepat, bersih, dan terenkripsi. Oleh xs0ciety HUB." />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "AMBADER",
+    "name": "AmbaDer",
     "url": "https://ambader.web.id/",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
@@ -193,7 +193,7 @@
           A
         </div>
         <div>
-          <span class="font-bold text-xl md:text-2xl tracking-tight leading-none block">AMBADER<sup class="text-xs">®</sup></span>
+          <span class="font-bold text-xl md:text-2xl tracking-tight leading-none block">AmbaDer</span>
           <span class="font-mono-tech text-[10px] uppercase tracking-widest text-neutral-600 block">ambader.web.id</span>
         </div>
       </a>
@@ -296,6 +296,7 @@
               <span data-plat="facebook" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Facebook</span>
               <span data-plat="spotify" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Spotify</span>
               <span data-plat="soundcloud" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">SoundCloud</span>
+              <span data-plat="capcut" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">CapCut</span>
               <span data-plat="universal" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Universal</span>
             </div>
 
@@ -334,6 +335,7 @@
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">YouTube</button>
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT">Spotify</button>
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://soundcloud.com/ambader-audio/midnight-brutalism">SoundCloud</button>
+                <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://www.capcut.com/tv2/ZSGPhpSDN/">CapCut</button>
               </div>
             </div>
 
@@ -608,7 +610,7 @@
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-2">
         <div class="flex items-center gap-3">
-          <span class="bg-[#FFE600] text-[#0D0D0D] font-bold px-2.5 py-1 border-2 border-[#FFE600] text-sm">AMBADER®</span>
+          <span class="bg-[#FFE600] text-[#0D0D0D] font-bold px-2.5 py-1 border-2 border-[#FFE600] text-sm">AmbaDer</span>
           <span class="font-mono-tech text-xs text-neutral-400">ALL-PLATFORM MEDIA ENGINE</span>
         </div>
         <p class="font-mono-tech text-xs text-neutral-400">
@@ -772,6 +774,7 @@
         if (/facebook\.com|fb\.watch|fb\.com/.test(u)) return 'facebook';
         if (/open\.spotify\.com|spotify\.link/.test(u)) return 'spotify';
         if (/soundcloud\.com|on\.soundcloud\.com/.test(u)) return 'soundcloud';
+        if (/capcut\.com/.test(u)) return 'capcut';
         if (isSafeHttpUrl(u)) return 'universal';
         return null;
       }
