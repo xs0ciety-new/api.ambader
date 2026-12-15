@@ -1,4 +1,12 @@
 {
+  "functions": {
+    "api/faceswap.js": {
+      "maxDuration": 60
+    },
+    "api/extract.js": {
+      "maxDuration": 45
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
