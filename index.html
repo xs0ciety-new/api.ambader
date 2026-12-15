@@ -11,7 +11,6 @@
   <meta name="theme-color" content="#FFE600" />
   <link rel="canonical" href="https://ambader.web.id/" />
 
-  <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AMBADER®" />
   <meta property="og:title" content="AMBADER® — All-Platform Media Downloader" />
@@ -19,12 +18,10 @@
   <meta property="og:url" content="https://ambader.web.id/" />
   <meta property="og:locale" content="id_ID" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AMBADER® — All-Platform Media Downloader" />
   <meta name="twitter:description" content="Satu tautan untuk unduh media dari semua platform populer. Cepat, bersih, dan terenkripsi. Oleh xs0ciety HUB." />
 
-  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -344,15 +341,24 @@
               </div>
             </div>
 
+            <!-- Result Container with Live Video/Audio/Image Preview -->
             <div id="resultBox" class="hidden mt-6 pt-6 border-t-[3px] border-[#0D0D0D]">
-              <div class="flex flex-col sm:flex-row gap-4 mb-5">
-                <div id="thumbWrap" class="w-full sm:w-44 h-36 shrink-0 border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] bg-[#0D0D0D] overflow-hidden relative flex items-center justify-center">
-                  <img id="resultThumb" src="" alt="Media Preview" class="w-full h-full object-cover hidden" />
-                  <div id="resultThumbFallback" class="text-[#FFE600] font-mono-tech text-xs font-bold uppercase text-center p-3"></div>
-                  <span id="resultDuration" class="hidden absolute bottom-1.5 right-1.5 bg-[#0D0D0D] text-[#FFE600] font-mono-tech text-[11px] font-bold px-1.5 py-0.5 border border-[#FFE600]"></span>
+              <div class="space-y-4 mb-5">
+                <div id="previewStage" class="w-full border-[3px] border-[#0D0D0D] shadow-[5px_5px_0px_#0D0D0D] bg-[#0D0D0D] overflow-hidden relative">
+                  <video id="resultVideo" controls playsinline preload="metadata" class="w-full max-h-80 bg-black hidden"></video>
+                  <img id="resultThumb" src="" alt="Media Preview" class="w-full max-h-80 object-contain bg-black hidden" />
+                  <div id="resultAudioWrap" class="hidden p-5 bg-[#FFE600] flex flex-col gap-3">
+                    <div class="font-mono-tech text-xs font-bold uppercase flex items-center gap-2">
+                      <i data-lucide="music" class="w-4 h-4"></i>
+                      <span>AUDIO PREVIEW PLAYER</span>
+                    </div>
+                    <audio id="resultAudio" controls preload="metadata" class="w-full"></audio>
+                  </div>
+                  <div id="resultThumbFallback" class="py-12 text-[#FFE600] font-mono-tech text-xs font-bold uppercase text-center p-4"></div>
+                  <span id="resultDuration" class="hidden absolute top-2 right-2 bg-[#0D0D0D] text-[#FFE600] font-mono-tech text-[11px] font-bold px-2 py-0.5 border border-[#FFE600]"></span>
                 </div>
 
-                <div class="flex-1 min-w-0">
+                <div>
                   <div class="flex flex-wrap items-center gap-2 mb-1.5">
                     <span id="resultPlatformBadge" class="bg-[#00E572] border-2 border-[#0D0D0D] px-2 py-0.5 font-mono-tech text-[11px] font-bold uppercase"></span>
                     <span id="resultAuthor" class="font-mono-tech text-xs font-bold text-neutral-700 truncate"></span>
@@ -578,9 +584,6 @@
     (function () {
       'use strict';
 
-      // ZERO-SECRET IN BROWSER:
-      // Di domain produksi (ambader.web.id), browser memanggil /api/extract (Vercel Serverless)
-      // sehingga API_SIGNING_SECRET dan URL backend tidak pernah ada di kode frontend.
       const _IS_PROD =
         window.location.hostname === 'ambader.web.id' ||
         window.location.hostname === 'www.ambader.web.id' ||
@@ -710,6 +713,73 @@
         tag.style.background = plat ? '#FFE600' : '#F4F1EA';
       }
 
+      function setPreviewMedia(data, activeFormat) {
+        const videoEl = $('resultVideo');
+        const imgEl = $('resultThumb');
+        const audioWrap = $('resultAudioWrap');
+        const audioEl = $('resultAudio');
+        const fbEl = $('resultThumbFallback');
+
+        // Reset all media players cleanly
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.removeAttribute('poster');
+        videoEl.load();
+        videoEl.classList.add('hidden');
+
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        audioEl.load();
+        audioWrap.classList.add('hidden');
+
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+        fbEl.classList.add('hidden');
+
+        const fmt = activeFormat || (data.formats && data.formats[0]);
+
+        if (_IS_PROD && fmt && isSafeHttpUrl(fmt.streamUrl)) {
+          const inlineUrl = fmt.streamUrl + (fmt.streamUrl.includes('?') ? '&inline=1' : '?inline=1');
+
+          if (fmt.type === 'video') {
+            if (isSafeHttpUrl(data.thumbnail)) videoEl.poster = data.thumbnail;
+            videoEl.src = inlineUrl;
+            videoEl.classList.remove('hidden');
+            return;
+          }
+
+          if (fmt.type === 'audio') {
+            audioEl.src = inlineUrl;
+            audioWrap.classList.remove('hidden');
+            if (isSafeHttpUrl(data.thumbnail)) {
+              imgEl.src = data.thumbnail;
+              imgEl.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (fmt.type === 'image') {
+            imgEl.src = inlineUrl;
+            imgEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        if (_IS_PROD && isSafeHttpUrl(data.thumbnail)) {
+          imgEl.src = data.thumbnail;
+          imgEl.classList.remove('hidden');
+          return;
+        }
+
+        // Demo / Fallback view
+        fbEl.classList.remove('hidden');
+        fbEl.replaceChildren();
+        const line1 = document.createTextNode(String(data.platform || 'AMBADER').toUpperCase() + ' PREVIEW');
+        const br = document.createElement('br');
+        const line2 = document.createTextNode(fmt ? String(fmt.label || 'MEDIA READY') : 'MEDIA READY');
+        fbEl.append(line1, br, line2);
+      }
+
       async function runDemoExtract(url) {
         await new Promise((r) => setTimeout(r, 850));
         const plat = detectPlatform(url) || 'universal';
@@ -808,22 +878,8 @@
         $('resultAuthor').textContent = String(data.author || '');
         $('resultTitle').textContent = String(data.title || 'Media Ready');
 
-        const thumbImg = $('resultThumb');
-        const thumbFb = $('resultThumbFallback');
-        if (_IS_PROD && isSafeHttpUrl(data.thumbnail)) {
-          thumbImg.src = data.thumbnail;
-          thumbImg.classList.remove('hidden');
-          thumbFb.classList.add('hidden');
-        } else {
-          thumbImg.removeAttribute('src');
-          thumbImg.classList.add('hidden');
-          thumbFb.classList.remove('hidden');
-          thumbFb.replaceChildren();
-          const line1 = document.createTextNode(String(data.platform || 'AMBADER').toUpperCase());
-          const br = document.createElement('br');
-          const line2 = document.createTextNode('PREVIEW');
-          thumbFb.append(line1, br, line2);
-        }
+        const formats = Array.isArray(data.formats) ? data.formats : [];
+        setPreviewMedia(data, formats[0]);
 
         const durEl = $('resultDuration');
         if (data.duration) {
@@ -849,7 +905,6 @@
           });
         }
 
-        const formats = Array.isArray(data.formats) ? data.formats : [];
         $('formatCountLabel').textContent = `${formats.length} opsi`;
         const list = $('formatList');
         list.replaceChildren();
@@ -882,6 +937,7 @@
             list.querySelectorAll('.format-card').forEach((el, i) => {
               el.classList.toggle('selected', i === idx);
             });
+            setPreviewMedia(data, fmt);
           });
           list.appendChild(card);
         });
