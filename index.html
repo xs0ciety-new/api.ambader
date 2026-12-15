@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="sIrywZt7ZKsoIZS69aCL2H1kGO3jrcW90smOJI6tCx8" />
+
   <title>AmbaDer — All-Platform Media Downloader | by xs0ciety HUB</title>
   <meta name="description" content="AmbaDer adalah web downloader all-platform gratis dan cepat untuk TikTok tanpa watermark, Instagram Reels, X/Twitter, YouTube, Facebook, Spotify, dan SoundCloud. Dikembangkan oleh xs0ciety HUB." />
   <meta name="keywords" content="AmbaDer, ambader.web.id, downloader all platform, tiktok downloader no watermark, instagram reels downloader, youtube downloader, spotify mp3 downloader, soundcloud downloader, twitter video downloader, xs0ciety HUB" />
@@ -14,20 +15,20 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AMBADER®" />
-  <meta property="og:title" content="AmbaDer® — All-Platform Media Downloader" />
+  <meta property="og:title" content="AMBADER® — All-Platform Media Downloader" />
   <meta property="og:description" content="Unduh video & audio dari TikTok tanpa watermark, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud dengan cepat dan aman." />
   <meta property="og:url" content="https://ambader.web.id/" />
   <meta property="og:locale" content="id_ID" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AmbaDer® — All-Platform Media Downloader" />
+  <meta name="twitter:title" content="AMBADER® — All-Platform Media Downloader" />
   <meta name="twitter:description" content="Satu tautan untuk unduh media dari semua platform populer. Cepat, bersih, dan terenkripsi. Oleh xs0ciety HUB." />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "AmbaDer",
+    "name": "AMBADER",
     "url": "https://ambader.web.id/",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
@@ -193,7 +194,7 @@
           A
         </div>
         <div>
-          <span class="font-bold text-xl md:text-2xl tracking-tight leading-none block">AmbaDer<sup class="text-xs">®</sup></span>
+          <span class="font-bold text-xl md:text-2xl tracking-tight leading-none block">AMBADER<sup class="text-xs">®</sup></span>
           <span class="font-mono-tech text-[10px] uppercase tracking-widest text-neutral-600 block">ambader.web.id</span>
         </div>
       </a>
@@ -272,6 +273,21 @@
                 AUTO-DETECT: READY
               </span>
             </div>
+
+            <!-- Console Mode Tabs -->
+            <div class="grid grid-cols-2 gap-2.5 mb-5">
+              <button id="tabDownloaderBtn" type="button" class="brutal-btn bg-[#FFE600] py-2.5 px-3 font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-2">
+                <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                <span>Media Downloader</span>
+              </button>
+              <button id="tabFaceSwapBtn" type="button" class="brutal-btn bg-white py-2.5 px-3 font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Face Swap AI</span>
+                <span class="bg-[#0D0D0D] text-[#00E572] text-[9px] px-1.5 py-0.5">NEW</span>
+              </button>
+            </div>
+
+            <div id="downloaderPanel">
 
             <div id="platformChips" class="flex flex-wrap gap-2 mb-5">
               <span data-plat="tiktok" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">TikTok</span>
@@ -388,6 +404,67 @@
                 </button>
               </div>
             </div>
+            </div><!-- /downloaderPanel -->
+
+            <!-- FACE SWAP UTILITY PANEL -->
+            <div id="faceSwapPanel" class="hidden space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="brutal-box-sm p-3 bg-[#F4F1EA] cursor-pointer block hover:bg-[#FFE600]/40 transition-colors">
+                  <div class="font-mono-tech text-[11px] font-bold uppercase mb-2 flex items-center justify-between">
+                    <span>1. Foto Wajah (Sumber)</span>
+                    <span id="fsSourceMeta" class="text-neutral-600">JPG/PNG</span>
+                  </div>
+                  <input id="fsSourceInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <div id="fsSourceBox" class="h-40 border-2 border-dashed border-[#0D0D0D] bg-white flex flex-col items-center justify-center text-center p-2 overflow-hidden">
+                    <i data-lucide="user-plus" class="w-6 h-6 mb-1.5"></i>
+                    <span class="font-mono-tech text-xs font-bold">Pilih Foto Wajah</span>
+                  </div>
+                  <img id="fsSourcePreview" src="" alt="Preview Wajah" class="hidden w-full h-40 object-cover border-2 border-[#0D0D0D]" />
+                </label>
+
+                <label class="brutal-box-sm p-3 bg-[#F4F1EA] cursor-pointer block hover:bg-[#FFE600]/40 transition-colors">
+                  <div class="font-mono-tech text-[11px] font-bold uppercase mb-2 flex items-center justify-between">
+                    <span>2. Foto Target</span>
+                    <span id="fsTargetMeta" class="text-neutral-600">JPG/PNG</span>
+                  </div>
+                  <input id="fsTargetInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <div id="fsTargetBox" class="h-40 border-2 border-dashed border-[#0D0D0D] bg-white flex flex-col items-center justify-center text-center p-2 overflow-hidden">
+                    <i data-lucide="image-plus" class="w-6 h-6 mb-1.5"></i>
+                    <span class="font-mono-tech text-xs font-bold">Pilih Foto Target</span>
+                  </div>
+                  <img id="fsTargetPreview" src="" alt="Preview Target" class="hidden w-full h-40 object-cover border-2 border-[#0D0D0D]" />
+                </label>
+              </div>
+
+              <label class="flex items-start gap-2.5 p-3 border-2 border-[#0D0D0D] bg-[#F4F1EA] cursor-pointer text-xs font-medium">
+                <input id="fsConsentCheck" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0D0D0D]" />
+                <span>Saya menyatakan foto yang diunggah adalah milik pribadi atau telah mendapat izin, serta tidak digunakan untuk penipuan maupun impersonasi.</span>
+              </label>
+
+              <button id="fsSubmitBtn" type="button" class="brutal-btn w-full bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white py-4 px-6 font-bold text-base uppercase tracking-wide flex items-center justify-center gap-2">
+                <i data-lucide="wand-2" class="w-5 h-5"></i>
+                <span>PROSES FACE SWAP</span>
+              </button>
+
+              <div id="fsLoadingBox" class="hidden p-4 border-[2.5px] border-[#0D0D0D] bg-[#FFE600] font-mono-tech text-xs font-bold uppercase flex items-center justify-between">
+                <span>MEMPROSES WAJAH DI AMBADER AI...</span>
+                <span id="fsTimer">0.0s</span>
+              </div>
+
+              <div id="fsErrorBox" class="hidden p-4 border-[2.5px] border-[#0D0D0D] bg-[#FF4D00] text-white font-mono-tech text-xs font-bold"></div>
+
+              <div id="fsResultBox" class="hidden pt-4 border-t-[3px] border-[#0D0D0D] space-y-3">
+                <div class="font-mono-tech text-xs font-bold uppercase flex items-center justify-between">
+                  <span>HASIL FACE SWAP</span>
+                  <span id="fsElapsedTag" class="bg-[#00E572] border border-[#0D0D0D] px-2 py-0.5"></span>
+                </div>
+                <img id="fsResultImg" src="" alt="Hasil Face Swap" class="w-full max-h-96 object-contain border-[3px] border-[#0D0D0D] shadow-[5px_5px_0px_#0D0D0D] bg-black" />
+                <a id="fsDownloadLink" href="#" download="AmbaDer_FaceSwap.png" class="brutal-btn w-full bg-[#00E572] py-3.5 px-5 font-bold text-sm uppercase flex items-center justify-center gap-2">
+                  <i data-lucide="download" class="w-5 h-5"></i>
+                  <span>UNDUH HASIL FACE SWAP</span>
+                </a>
+              </div>
+            </div>
 
           </div>
         </div>
@@ -498,7 +575,7 @@
             </div>
             <h3 class="font-bold text-xl uppercase mb-2">Zero-Secret Browser</h3>
             <p class="text-sm text-neutral-700 leading-relaxed">
-              Kunci penandatanganan HMAC-SHA256 dan endpoint engine disimpan penuh di sisi server asu.
+              Kunci penandatanganan HMAC-SHA256 dan endpoint engine disimpan penuh di sisi server, sehingga tidak pernah terlihat di DevTools browser.
             </p>
           </div>
 
@@ -508,7 +585,7 @@
             </div>
             <h3 class="font-bold text-xl uppercase mb-2">Opaque Stream Proxy</h3>
             <p class="text-sm text-neutral-700 leading-relaxed">
-              Tautan media asli dienkripsi penuh dengan AES-256-GCM menjadi token internal privat tidak terekspos ke publik.
+              Tautan media asli dienkripsi penuh dengan AES-256-GCM menjadi token internal privat sehingga sumber eksternal tidak pernah terekspos ke publik.
             </p>
           </div>
 
@@ -532,7 +609,7 @@
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-2">
         <div class="flex items-center gap-3">
-          <span class="bg-[#FFE600] text-[#0D0D0D] font-bold px-2.5 py-1 border-2 border-[#FFE600] text-sm">AmbaDer®</span>
+          <span class="bg-[#FFE600] text-[#0D0D0D] font-bold px-2.5 py-1 border-2 border-[#FFE600] text-sm">AMBADER®</span>
           <span class="font-mono-tech text-xs text-neutral-400">ALL-PLATFORM MEDIA ENGINE</span>
         </div>
         <p class="font-mono-tech text-xs text-neutral-400">
@@ -775,7 +852,7 @@
         // Demo / Fallback view
         fbEl.classList.remove('hidden');
         fbEl.replaceChildren();
-        const line1 = document.createTextNode(String(data.platform || 'AmbaDer').toUpperCase() + ' PREVIEW');
+        const line1 = document.createTextNode(String(data.platform || 'AMBADER').toUpperCase() + ' PREVIEW');
         const br = document.createElement('br');
         const line2 = document.createTextNode(fmt ? String(fmt.label || 'MEDIA READY') : 'MEDIA READY');
         fbEl.append(line1, br, line2);
@@ -1159,6 +1236,149 @@
         try { localStorage.removeItem('ambader_history'); } catch (_) {}
         renderHistory();
         showToast('Riwayat dibersihkan');
+      });
+
+      // ============================================================
+      // CONSOLE MODE TABS & FACE SWAP UTILITY
+      // ============================================================
+      function switchConsoleMode(mode) {
+        const isSwap = mode === 'faceswap';
+        $('downloaderPanel').classList.toggle('hidden', isSwap);
+        $('faceSwapPanel').classList.toggle('hidden', !isSwap);
+        $('tabDownloaderBtn').classList.toggle('bg-[#FFE600]', !isSwap);
+        $('tabDownloaderBtn').classList.toggle('bg-white', isSwap);
+        $('tabFaceSwapBtn').classList.toggle('bg-[#FFE600]', isSwap);
+        $('tabFaceSwapBtn').classList.toggle('bg-white', !isSwap);
+        $('detectedPlatformTag').textContent = isSwap ? 'UTILITY: FACE SWAP' : 'AUTO-DETECT: READY';
+      }
+
+      $('tabDownloaderBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('tabFaceSwapBtn').addEventListener('click', () => switchConsoleMode('faceswap'));
+
+      let fsSourceDataUrl = '';
+      let fsTargetDataUrl = '';
+
+      function compressImageFile(file, maxDim = 1024, quality = 0.85) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve({
+                dataUrl: canvas.toDataURL('image/jpeg', quality),
+                width,
+                height,
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleFsFileChange(inputEl, previewEl, boxEl, metaEl, setter) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+        try {
+          const { dataUrl, width, height } = await compressImageFile(file);
+          setter(dataUrl);
+          previewEl.src = dataUrl;
+          previewEl.classList.remove('hidden');
+          boxEl.classList.add('hidden');
+          metaEl.textContent = `${width}x${height} • READY`;
+        } catch (err) {
+          showToast(err.message || 'Gagal memuat gambar');
+        }
+      }
+
+      $('fsSourceInput').addEventListener('change', () =>
+        handleFsFileChange($('fsSourceInput'), $('fsSourcePreview'), $('fsSourceBox'), $('fsSourceMeta'), (v) => {
+          fsSourceDataUrl = v;
+        })
+      );
+
+      $('fsTargetInput').addEventListener('change', () =>
+        handleFsFileChange($('fsTargetInput'), $('fsTargetPreview'), $('fsTargetBox'), $('fsTargetMeta'), (v) => {
+          fsTargetDataUrl = v;
+        })
+      );
+
+      $('fsSubmitBtn').addEventListener('click', async () => {
+        $('fsErrorBox').classList.add('hidden');
+        $('fsResultBox').classList.add('hidden');
+
+        if (!fsSourceDataUrl || !fsTargetDataUrl) {
+          $('fsErrorBox').textContent = 'Pilih Foto Wajah dan Foto Target terlebih dahulu.';
+          $('fsErrorBox').classList.remove('hidden');
+          return;
+        }
+        if (!$('fsConsentCheck').checked) {
+          $('fsErrorBox').textContent = 'Centang persetujuan penggunaan yang sah terlebih dahulu.';
+          $('fsErrorBox').classList.remove('hidden');
+          return;
+        }
+
+        $('fsLoadingBox').classList.remove('hidden');
+        $('fsSubmitBtn').disabled = true;
+        const start = Date.now();
+        const timer = setInterval(() => {
+          $('fsTimer').textContent = `${((Date.now() - start) / 1000).toFixed(1)}s`;
+        }, 100);
+
+        try {
+          let resultData;
+          if (!_IS_PROD) {
+            await new Promise((r) => setTimeout(r, 900));
+            resultData = {
+              outputDataUrl: fsTargetDataUrl,
+              elapsedMs: Date.now() - start,
+            };
+          } else {
+            const res = await fetch('/api/faceswap', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                sourceBase64: fsSourceDataUrl,
+                targetBase64: fsTargetDataUrl,
+              }),
+            });
+            const json = await res.json();
+            if (!res.ok || !json.success) {
+              throw new Error(json.error || `HTTP ${res.status}`);
+            }
+            resultData = json.data;
+          }
+
+          if (!resultData?.outputDataUrl || !/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(resultData.outputDataUrl)) {
+            throw new Error('Format output gambar tidak valid');
+          }
+
+          $('fsResultImg').src = resultData.outputDataUrl;
+          $('fsDownloadLink').href = resultData.outputDataUrl;
+          $('fsElapsedTag').textContent = `${((resultData.elapsedMs || 0) / 1000).toFixed(1)}s`;
+          $('fsResultBox').classList.remove('hidden');
+          showToast('Face Swap selesai!');
+        } catch (err) {
+          $('fsErrorBox').textContent = err.message || 'Face swap gagal diproses.';
+          $('fsErrorBox').classList.remove('hidden');
+        } finally {
+          clearInterval(timer);
+          $('fsLoadingBox').classList.add('hidden');
+          $('fsSubmitBtn').disabled = false;
+        }
       });
 
       renderHistory();
