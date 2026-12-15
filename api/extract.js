@@ -71,7 +71,16 @@ module.exports = async function handler(req, res) {
       signal: AbortSignal.timeout(45000),
     });
 
-    const json = await upstreamRes.json();
+    const rawText = await upstreamRes.text();
+    let json;
+    try {
+      json = JSON.parse(rawText);
+    } catch {
+      return res.status(upstreamRes.status || 502).json({
+        success: false,
+        error: `Backend mengembalikan respons non-JSON (HTTP ${upstreamRes.status})`,
+      });
+    }
     if (!upstreamRes.ok || !json.success) {
       return res.status(upstreamRes.status || 502).json({
         success: false,
