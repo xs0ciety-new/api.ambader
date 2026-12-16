@@ -590,6 +590,7 @@
                     <button id="tmMsgCloseBtn" type="button" class="brutal-btn bg-[#F4F1EA] px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase">Tutup</button>
                   </div>
                 </div>
+                <div id="tmVerifyBar" class="hidden flex flex-wrap gap-2"></div>
                 <pre id="tmMsgBody" class="whitespace-pre-wrap break-words font-mono-tech text-xs bg-[#F4F1EA] p-3 border-2 border-[#0D0D0D] rounded-xl max-h-64 overflow-y-auto"></pre>
               </div>
             </div>
@@ -1480,14 +1481,14 @@
             body: JSON.stringify({ action: 'create' }),
           });
           const json = await res.json();
-          if (!res.ok || !json.success || !json.data?.token) {
-            throw new Error(json.error || `HTTP ${res.status}`);
+          if (!res.ok || !json.success || !json.email) {
+            throw new Error(json.message || json.error || `HTTP ${res.status}`);
           }
 
-          tmState.email = json.data.email;
-          tmState.password = json.data.password;
-          tmState.token = json.data.token;
-          tmState.accountId = json.data.id;
+          tmState.email = json.email;
+          tmState.password = json.password;
+          tmState.token = json.token;
+          tmState.accountId = json.id;
           saveTmState();
 
           $('tmEmailBox').textContent = tmState.email;
@@ -1549,7 +1550,7 @@
           const res = await fetch('/api/tempmail', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'inbox', token: tmState.token }),
+            body: JSON.stringify({ action: 'check', email: tmState.email, password: tmState.password }),
           });
           if (res.status === 401) {
             await createTempMailAccount();
@@ -1557,7 +1558,11 @@
           }
           const json = await res.json();
           if (!res.ok || !json.success) return;
-          renderTmInbox(json.data?.messages || []);
+          const normalized = (json.messages || []).map((m) => ({
+            ...m,
+            from: typeof m.from === 'string' ? { address: m.from, name: m.fromName || '' } : m.from,
+          }));
+          renderTmInbox(normalized);
         } catch (_) {}
       }
 
@@ -1576,14 +1581,42 @@
           const res = await fetch('/api/tempmail', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'read', token: tmState.token, id }),
+            body: JSON.stringify({ action: 'read', email: tmState.email, password: tmState.password, id }),
           });
           const json = await res.json();
-          if (!res.ok || !json.success || !json.data) return;
-          const m = json.data;
+          if (!res.ok || !json.success || !json.message) return;
+          const m = {
+            ...json.message,
+            from: typeof json.message.from === 'string' ? { address: json.message.from } : json.message.from,
+          };
           $('tmMsgSubject').textContent = m.subject || '(tanpa subjek)';
           $('tmMsgMeta').textContent = `Dari: ${m.from?.address || '?'} • ${new Date(m.createdAt).toLocaleString('id-ID')}`;
           $('tmMsgBody').textContent = m.body || '(pesan kosong)';
+
+          const vBar = $('tmVerifyBar');
+          vBar.textContent = '';
+          const v = m.verification || {};
+          if (v.primaryCode) {
+            const codeBtn = document.createElement('button');
+            codeBtn.type = 'button';
+            codeBtn.className = 'brutal-btn bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold flex items-center gap-1.5';
+            codeBtn.textContent = `SALIN OTP: ${String(v.primaryCode)}`;
+            codeBtn.addEventListener('click', async () => {
+              try { await navigator.clipboard.writeText(String(v.primaryCode)); } catch {}
+              showToast(`Kode OTP ${String(v.primaryCode)} disalin!`);
+            });
+            vBar.appendChild(codeBtn);
+          }
+          if (v.primaryLink && isSafeHttpUrl(v.primaryLink)) {
+            const linkA = document.createElement('a');
+            linkA.href = v.primaryLink;
+            linkA.target = '_blank';
+            linkA.rel = 'noopener noreferrer';
+            linkA.className = 'brutal-btn bg-[#00E572] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase';
+            linkA.textContent = 'BUKA LINK VERIFIKASI ↗';
+            vBar.appendChild(linkA);
+          }
+          vBar.classList.toggle('hidden', !vBar.children.length);
           $('tmReaderBox').classList.remove('hidden');
         } catch (_) {
           showToast('Gagal membaca isi email');
