@@ -1474,43 +1474,25 @@
         }
 
         try {
-          const domRes = await fetch(`${TM_API}/domains?page=1`, { headers: { accept: 'application/json' } });
-          const domJson = await domRes.json();
-          const members = Array.isArray(domJson) ? domJson : domJson['hydra:member'] || [];
-          const active = members.filter((d) => d && d.isActive !== false && d.is_active !== false);
-          if (!active.length) throw new Error('Domain email tidak tersedia');
-
-          const domain = active[0].domain;
-          for (let attempt = 1; attempt <= 5; attempt++) {
-            const { address, password } = genTmCreds(domain);
-            const reg = await fetch(`${TM_API}/accounts`, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', accept: 'application/json' },
-              body: JSON.stringify({ address, password }),
-            });
-            if (!reg.ok) continue;
-
-            const login = await fetch(`${TM_API}/token`, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', accept: 'application/json' },
-              body: JSON.stringify({ address, password }),
-            });
-            if (!login.ok) continue;
-            const loginData = await login.json();
-            if (!loginData?.token) continue;
-
-            tmState.email = address;
-            tmState.password = password;
-            tmState.token = loginData.token;
-            tmState.accountId = loginData.id;
-            saveTmState();
-
-            $('tmEmailBox').textContent = tmState.email;
-            $('tmStatusBadge').textContent = 'AKTIF • 5S';
-            await fetchTmInbox();
-            return;
+          const res = await fetch('/api/tempmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'create' }),
+          });
+          const json = await res.json();
+          if (!res.ok || !json.success || !json.data?.token) {
+            throw new Error(json.error || `HTTP ${res.status}`);
           }
-          throw new Error('Gagal membuat akun email sementara');
+
+          tmState.email = json.data.email;
+          tmState.password = json.data.password;
+          tmState.token = json.data.token;
+          tmState.accountId = json.data.id;
+          saveTmState();
+
+          $('tmEmailBox').textContent = tmState.email;
+          $('tmStatusBadge').textContent = 'AKTIF • 5S';
+          await fetchTmInbox();
         } catch (err) {
           $('tmEmailBox').textContent = err.message || 'Gagal memuat email';
           $('tmStatusBadge').textContent = 'ERROR';
@@ -1564,17 +1546,18 @@
           return;
         }
         try {
-          const res = await fetch(`${TM_API}/messages?page=1`, {
-            headers: { accept: 'application/json', authorization: `Bearer ${tmState.token}` },
+          const res = await fetch('/api/tempmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'inbox', token: tmState.token }),
           });
           if (res.status === 401) {
             await createTempMailAccount();
             return;
           }
-          if (!res.ok) return;
-          const data = await res.json();
-          const members = Array.isArray(data) ? data : data['hydra:member'] || [];
-          renderTmInbox(members);
+          const json = await res.json();
+          if (!res.ok || !json.success) return;
+          renderTmInbox(json.data?.messages || []);
         } catch (_) {}
       }
 
@@ -1590,19 +1573,17 @@
           return;
         }
         try {
-          const res = await fetch(`${TM_API}/messages/${id}`, {
-            headers: { accept: 'application/json', authorization: `Bearer ${tmState.token}` },
+          const res = await fetch('/api/tempmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'read', token: tmState.token, id }),
           });
-          if (!res.ok) return;
-          const m = await res.json();
-          let body = m.text || '';
-          if (!body && m.html) {
-            const raw = Array.isArray(m.html) ? m.html.join('') : m.html;
-            body = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-          }
+          const json = await res.json();
+          if (!res.ok || !json.success || !json.data) return;
+          const m = json.data;
           $('tmMsgSubject').textContent = m.subject || '(tanpa subjek)';
           $('tmMsgMeta').textContent = `Dari: ${m.from?.address || '?'} • ${new Date(m.createdAt).toLocaleString('id-ID')}`;
-          $('tmMsgBody').textContent = body || '(pesan kosong)';
+          $('tmMsgBody').textContent = m.body || '(pesan kosong)';
           $('tmReaderBox').classList.remove('hidden');
         } catch (_) {
           showToast('Gagal membaca isi email');
@@ -1653,9 +1634,10 @@
       $('tmMsgDeleteBtn').addEventListener('click', async () => {
         if (!tmState.activeMsgId) return;
         if (_IS_PROD && tmState.token) {
-          await fetch(`${TM_API}/messages/${tmState.activeMsgId}`, {
-            method: 'DELETE',
-            headers: { authorization: `Bearer ${tmState.token}` },
+          await fetch('/api/tempmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', token: tmState.token, id: tmState.activeMsgId }),
           }).catch(() => {});
         } else {
           tmState.demoMessages = tmState.demoMessages.filter((x) => x.id !== tmState.activeMsgId);
