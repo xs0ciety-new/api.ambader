@@ -83,22 +83,29 @@
 
     .brutal-box {
       border: 3px solid var(--ink);
+      border-radius: 16px;
       box-shadow: 6px 6px 0px var(--ink);
       background: var(--white);
     }
 
     .brutal-box-sm {
       border: 2.5px solid var(--ink);
+      border-radius: 12px;
       box-shadow: 4px 4px 0px var(--ink);
       background: var(--white);
     }
 
     .brutal-btn {
       border: 3px solid var(--ink);
+      border-radius: 12px;
       box-shadow: 5px 5px 0px var(--ink);
       transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
       cursor: pointer;
       user-select: none;
+    }
+
+    .sample-btn, #pasteBtn, #clearBtn {
+      border-radius: 8px;
     }
 
     .brutal-btn:hover:not(:disabled) {
@@ -115,6 +122,7 @@
 
     .brutal-input {
       border: 3px solid var(--ink);
+      border-radius: 12px;
       box-shadow: 5px 5px 0px var(--ink);
       background: var(--white);
       outline: none;
@@ -143,6 +151,7 @@
 
     .platform-chip {
       border: 2px solid var(--ink);
+      border-radius: 8px;
       box-shadow: 3px 3px 0px var(--ink);
       transition: all 0.15s ease;
     }
@@ -154,6 +163,7 @@
 
     .format-card {
       border: 2.5px solid var(--ink);
+      border-radius: 12px;
       box-shadow: 4px 4px 0px var(--ink);
       transition: all 0.12s ease;
       cursor: pointer;
@@ -277,17 +287,53 @@
               </span>
             </div>
 
-            <!-- Console Mode Tabs -->
-            <div class="grid grid-cols-2 gap-2.5 mb-5">
-              <button id="tabDownloaderBtn" type="button" class="brutal-btn bg-[#FFE600] py-2.5 px-3 font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-2">
-                <i data-lucide="download-cloud" class="w-4 h-4"></i>
-                <span>Media Downloader</span>
+            <!-- Console Top Utility Bar with Hamburger Menu -->
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="font-mono-tech text-xs font-bold uppercase text-neutral-700 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#00E572] border border-[#0D0D0D] inline-block"></span>
+                <span id="consoleActiveLabel">MODE: MEDIA DOWNLOADER</span>
+              </div>
+              <button id="menuToggleBtn" type="button" class="brutal-btn bg-[#FFE600] hover:bg-[#0D0D0D] hover:text-white py-2 px-3.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-2">
+                <i data-lucide="menu" class="w-4 h-4"></i>
+                <span>MENU</span>
               </button>
-              <button id="tabFaceSwapBtn" type="button" class="brutal-btn bg-white py-2.5 px-3 font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-2">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                <span>Face Swap AI</span>
-                <span class="bg-[#0D0D0D] text-[#00E572] text-[9px] px-1.5 py-0.5">NEW</span>
-              </button>
+            </div>
+
+            <!-- Utilities Menu Drawer -->
+            <div id="utilitiesMenu" class="hidden mb-5 p-4 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#F4F1EA] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-tech text-[11px] font-bold uppercase text-neutral-700">PILIH FITUR UTILITAS</span>
+                <button id="menuCloseBtn" type="button" class="brutal-btn bg-white px-2.5 py-1 text-[11px] font-mono-tech font-bold">✕ TUTUP</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button id="menuDownloaderBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#00E572] border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-xs uppercase">Downloader</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600">All Platform</div>
+                  </div>
+                </button>
+                <button id="menuFaceSwapBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#FFE600] border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-xs uppercase">Face Swap AI</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600">Tukar Wajah</div>
+                  </div>
+                </button>
+                <button id="menuTempMailBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#C4B5FD] border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-xs uppercase">Temp Mail</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600">Inbox Instan</div>
+                  </div>
+                </button>
+              </div>
             </div>
 
             <div id="downloaderPanel">
@@ -413,6 +459,13 @@
 
             <!-- FACE SWAP UTILITY PANEL -->
             <div id="faceSwapPanel" class="hidden space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
+                <button id="fsBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Kembali</span>
+                </button>
+                <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#FFE600] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">FACE SWAP AI</span>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label class="brutal-box-sm p-3 bg-[#F4F1EA] cursor-pointer block hover:bg-[#FFE600]/40 transition-colors">
                   <div class="font-mono-tech text-[11px] font-bold uppercase mb-2 flex items-center justify-between">
@@ -468,6 +521,76 @@
                   <i data-lucide="download" class="w-5 h-5"></i>
                   <span>UNDUH HASIL FACE SWAP</span>
                 </a>
+              </div>
+            </div>
+
+            <!-- TEMP MAIL UTILITY PANEL -->
+            <div id="tempMailPanel" class="hidden space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
+                <button id="tmBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Kembali</span>
+                </button>
+                <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#C4B5FD] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">TEMP MAIL // INBOX</span>
+              </div>
+
+              <!-- Email Address Box -->
+              <div class="brutal-box-sm p-4 bg-[#FFE600] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono-tech text-[11px] font-bold uppercase">ALAMAT EMAIL SEMENTARA KAMU:</span>
+                  <span id="tmStatusBadge" class="font-mono-tech text-[10px] font-bold uppercase bg-white border-2 border-[#0D0D0D] rounded-md px-2 py-0.5">SIAP</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <div id="tmEmailBox" class="brutal-input flex-1 px-3.5 py-3 font-mono-tech text-xs sm:text-sm font-bold truncate flex items-center bg-white">
+                    Memuat alamat email...
+                  </div>
+                  <div class="flex gap-2">
+                    <button id="tmCopyBtn" type="button" class="brutal-btn bg-[#00E572] px-3.5 py-2.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                      <span>Salin</span>
+                    </button>
+                    <button id="tmNewBtn" type="button" class="brutal-btn bg-white px-3.5 py-2.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5" title="Buat email baru">
+                      <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                      <span>Ganti</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inbox Box -->
+              <div class="brutal-box-sm p-4 bg-[#F4F1EA] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="inbox" class="w-4 h-4"></i>
+                    <span class="font-mono-tech text-xs font-bold uppercase">KOTAK MASUK</span>
+                    <span id="tmInboxCount" class="bg-[#0D0D0D] text-[#FFE600] font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
+                  </div>
+                  <button id="tmRefreshBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-[11px] font-bold uppercase flex items-center gap-1.5">
+                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                <div id="tmInboxList" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                  <div class="p-6 text-center bg-white border-2 border-dashed border-[#0D0D0D] rounded-xl font-mono-tech text-xs text-neutral-600">
+                    Belum ada email masuk. Inbox otomatis dicek tiap 5 detik.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Email Reader Box -->
+              <div id="tmReaderBox" class="hidden brutal-box-sm p-4 bg-white space-y-3">
+                <div class="flex items-start justify-between gap-3 pb-2 border-b-2 border-[#0D0D0D]">
+                  <div class="min-w-0">
+                    <h4 id="tmMsgSubject" class="font-bold text-sm leading-snug"></h4>
+                    <div id="tmMsgMeta" class="font-mono-tech text-[11px] text-neutral-600 mt-0.5 truncate"></div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="tmMsgDeleteBtn" type="button" class="brutal-btn bg-[#FF4D00] text-white px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase">Hapus</button>
+                    <button id="tmMsgCloseBtn" type="button" class="brutal-btn bg-[#F4F1EA] px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase">Tutup</button>
+                  </div>
+                </div>
+                <pre id="tmMsgBody" class="whitespace-pre-wrap break-words font-mono-tech text-xs bg-[#F4F1EA] p-3 border-2 border-[#0D0D0D] rounded-xl max-h-64 overflow-y-auto"></pre>
               </div>
             </div>
 
@@ -1251,21 +1374,296 @@
       });
 
       // ============================================================
-      // CONSOLE MODE TABS & FACE SWAP UTILITY
+      // CONSOLE MENU, MODE SWITCHER, FACE SWAP & TEMP MAIL
       // ============================================================
+      let tmPollTimer = null;
+
       function switchConsoleMode(mode) {
-        const isSwap = mode === 'faceswap';
-        $('downloaderPanel').classList.toggle('hidden', isSwap);
-        $('faceSwapPanel').classList.toggle('hidden', !isSwap);
-        $('tabDownloaderBtn').classList.toggle('bg-[#FFE600]', !isSwap);
-        $('tabDownloaderBtn').classList.toggle('bg-white', isSwap);
-        $('tabFaceSwapBtn').classList.toggle('bg-[#FFE600]', isSwap);
-        $('tabFaceSwapBtn').classList.toggle('bg-white', !isSwap);
-        $('detectedPlatformTag').textContent = isSwap ? 'UTILITY: FACE SWAP' : 'AUTO-DETECT: READY';
+        $('utilitiesMenu').classList.add('hidden');
+        $('downloaderPanel').classList.toggle('hidden', mode !== 'downloader');
+        $('faceSwapPanel').classList.toggle('hidden', mode !== 'faceswap');
+        $('tempMailPanel').classList.toggle('hidden', mode !== 'tempmail');
+
+        if (mode === 'faceswap') {
+          $('consoleActiveLabel').textContent = 'MODE: FACE SWAP AI';
+          $('detectedPlatformTag').textContent = 'UTILITY: FACE SWAP';
+        } else if (mode === 'tempmail') {
+          $('consoleActiveLabel').textContent = 'MODE: TEMP MAIL';
+          $('detectedPlatformTag').textContent = 'UTILITY: TEMP MAIL';
+          initTempMail();
+        } else {
+          $('consoleActiveLabel').textContent = 'MODE: MEDIA DOWNLOADER';
+          updatePlatformHighlight($('urlInput').value.trim());
+        }
+
+        if (mode !== 'tempmail' && tmPollTimer) {
+          clearInterval(tmPollTimer);
+          tmPollTimer = null;
+        }
       }
 
-      $('tabDownloaderBtn').addEventListener('click', () => switchConsoleMode('downloader'));
-      $('tabFaceSwapBtn').addEventListener('click', () => switchConsoleMode('faceswap'));
+      $('menuToggleBtn').addEventListener('click', () => $('utilitiesMenu').classList.toggle('hidden'));
+      $('menuCloseBtn').addEventListener('click', () => $('utilitiesMenu').classList.add('hidden'));
+      $('menuDownloaderBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('menuFaceSwapBtn').addEventListener('click', () => switchConsoleMode('faceswap'));
+      $('menuTempMailBtn').addEventListener('click', () => switchConsoleMode('tempmail'));
+      $('fsBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('tmBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+
+      // --- TEMP MAIL (mail.tm) ---
+      const TM_API = 'https://api.mail.tm';
+      const tmState = {
+        email: null,
+        password: null,
+        token: null,
+        accountId: null,
+        activeMsgId: null,
+        demoMessages: [
+          {
+            id: 'demo-1',
+            subject: 'Kode Verifikasi AmbaDer: 849201',
+            from: { address: 'noreply@ambader.web.id', name: 'AmbaDer Auth' },
+            createdAt: new Date().toISOString(),
+            body: 'Halo! Ini adalah contoh email masuk di Temp Mail AmbaDer.\nKode OTP kamu: 849201',
+          },
+        ],
+      };
+
+      try {
+        const savedTm = JSON.parse(localStorage.getItem('ambader_tempmail') || 'null');
+        if (savedTm && savedTm.email && savedTm.token) {
+          Object.assign(tmState, savedTm);
+        }
+      } catch (_) {}
+
+      function saveTmState() {
+        try {
+          localStorage.setItem(
+            'ambader_tempmail',
+            JSON.stringify({
+              email: tmState.email,
+              password: tmState.password,
+              token: tmState.token,
+              accountId: tmState.accountId,
+            })
+          );
+        } catch (_) {}
+      }
+
+      function genTmCreds(domain) {
+        const hex = Array.from({ length: 8 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+        const num = Math.floor(Math.random() * 90) + 10;
+        const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%';
+        let pwd = '';
+        for (let i = 0; i < 14; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+        return { address: `${hex}${num}@${domain}`, password: pwd };
+      }
+
+      async function createTempMailAccount() {
+        $('tmStatusBadge').textContent = 'MEMBUAT...';
+        $('tmEmailBox').textContent = 'Membuat alamat email baru...';
+        $('tmReaderBox').classList.add('hidden');
+
+        if (!_IS_PROD) {
+          tmState.email = `ambader${Math.floor(1000 + Math.random() * 9000)}@mail.tm`;
+          tmState.token = 'demo-token';
+          $('tmEmailBox').textContent = tmState.email;
+          $('tmStatusBadge').textContent = 'PREVIEW';
+          renderTmInbox(tmState.demoMessages);
+          return;
+        }
+
+        try {
+          const domRes = await fetch(`${TM_API}/domains?page=1`, { headers: { accept: 'application/json' } });
+          const domJson = await domRes.json();
+          const members = Array.isArray(domJson) ? domJson : domJson['hydra:member'] || [];
+          const active = members.filter((d) => d && d.isActive !== false && d.is_active !== false);
+          if (!active.length) throw new Error('Domain email tidak tersedia');
+
+          const domain = active[0].domain;
+          for (let attempt = 1; attempt <= 5; attempt++) {
+            const { address, password } = genTmCreds(domain);
+            const reg = await fetch(`${TM_API}/accounts`, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ address, password }),
+            });
+            if (!reg.ok) continue;
+
+            const login = await fetch(`${TM_API}/token`, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ address, password }),
+            });
+            if (!login.ok) continue;
+            const loginData = await login.json();
+            if (!loginData?.token) continue;
+
+            tmState.email = address;
+            tmState.password = password;
+            tmState.token = loginData.token;
+            tmState.accountId = loginData.id;
+            saveTmState();
+
+            $('tmEmailBox').textContent = tmState.email;
+            $('tmStatusBadge').textContent = 'AKTIF • 5S';
+            await fetchTmInbox();
+            return;
+          }
+          throw new Error('Gagal membuat akun email sementara');
+        } catch (err) {
+          $('tmEmailBox').textContent = err.message || 'Gagal memuat email';
+          $('tmStatusBadge').textContent = 'ERROR';
+        }
+      }
+
+      function renderTmInbox(messages) {
+        const list = $('tmInboxList');
+        list.textContent = '';
+        $('tmInboxCount').textContent = String(messages.length);
+
+        if (!messages.length) {
+          const empty = document.createElement('div');
+          empty.className = 'p-6 text-center bg-white border-2 border-dashed border-[#0D0D0D] rounded-xl font-mono-tech text-xs text-neutral-600';
+          empty.textContent = 'Belum ada email masuk. Inbox otomatis dicek tiap 5 detik.';
+          list.appendChild(empty);
+          return;
+        }
+
+        messages.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left brutal-box-sm p-3 bg-white hover:bg-[#FFE600] transition-colors space-y-1';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2 font-mono-tech text-[10px] text-neutral-600';
+
+          const sender = document.createElement('span');
+          sender.className = 'font-bold text-[#0D0D0D] truncate';
+          sender.textContent = m.from?.address || 'Pengirim';
+
+          const time = document.createElement('span');
+          time.textContent = m.createdAt ? new Date(m.createdAt).toLocaleTimeString('id-ID') : '';
+
+          top.append(sender, time);
+
+          const subj = document.createElement('div');
+          subj.className = 'font-bold text-xs line-clamp-1';
+          subj.textContent = m.subject || '(tanpa subjek)';
+
+          btn.append(top, subj);
+          btn.addEventListener('click', () => openTmMessage(m.id));
+          list.appendChild(btn);
+        });
+      }
+
+      async function fetchTmInbox() {
+        if (!tmState.token) return;
+        if (!_IS_PROD) {
+          renderTmInbox(tmState.demoMessages);
+          return;
+        }
+        try {
+          const res = await fetch(`${TM_API}/messages?page=1`, {
+            headers: { accept: 'application/json', authorization: `Bearer ${tmState.token}` },
+          });
+          if (res.status === 401) {
+            await createTempMailAccount();
+            return;
+          }
+          if (!res.ok) return;
+          const data = await res.json();
+          const members = Array.isArray(data) ? data : data['hydra:member'] || [];
+          renderTmInbox(members);
+        } catch (_) {}
+      }
+
+      async function openTmMessage(id) {
+        tmState.activeMsgId = id;
+        if (!_IS_PROD) {
+          const msg = tmState.demoMessages.find((x) => x.id === id);
+          if (!msg) return;
+          $('tmMsgSubject').textContent = msg.subject;
+          $('tmMsgMeta').textContent = `Dari: ${msg.from?.address || '?'} • ${new Date(msg.createdAt).toLocaleString('id-ID')}`;
+          $('tmMsgBody').textContent = msg.body;
+          $('tmReaderBox').classList.remove('hidden');
+          return;
+        }
+        try {
+          const res = await fetch(`${TM_API}/messages/${id}`, {
+            headers: { accept: 'application/json', authorization: `Bearer ${tmState.token}` },
+          });
+          if (!res.ok) return;
+          const m = await res.json();
+          let body = m.text || '';
+          if (!body && m.html) {
+            const raw = Array.isArray(m.html) ? m.html.join('') : m.html;
+            body = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          }
+          $('tmMsgSubject').textContent = m.subject || '(tanpa subjek)';
+          $('tmMsgMeta').textContent = `Dari: ${m.from?.address || '?'} • ${new Date(m.createdAt).toLocaleString('id-ID')}`;
+          $('tmMsgBody').textContent = body || '(pesan kosong)';
+          $('tmReaderBox').classList.remove('hidden');
+        } catch (_) {
+          showToast('Gagal membaca isi email');
+        }
+      }
+
+      function initTempMail() {
+        if (tmState.email && tmState.token) {
+          $('tmEmailBox').textContent = tmState.email;
+          $('tmStatusBadge').textContent = _IS_PROD ? 'AKTIF • 5S' : 'PREVIEW';
+          fetchTmInbox();
+        } else {
+          createTempMailAccount();
+        }
+        if (!tmPollTimer) {
+          tmPollTimer = setInterval(fetchTmInbox, 5000);
+        }
+      }
+
+      $('tmCopyBtn').addEventListener('click', async () => {
+        if (!tmState.email) return;
+        try {
+          await navigator.clipboard.writeText(tmState.email);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = tmState.email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('Email sementara disalin!');
+      });
+
+      $('tmNewBtn').addEventListener('click', () => {
+        localStorage.removeItem('ambader_tempmail');
+        tmState.email = null;
+        tmState.token = null;
+        createTempMailAccount();
+      });
+
+      $('tmRefreshBtn').addEventListener('click', () => {
+        fetchTmInbox();
+        showToast('Kotak masuk diperbarui');
+      });
+
+      $('tmMsgCloseBtn').addEventListener('click', () => $('tmReaderBox').classList.add('hidden'));
+      $('tmMsgDeleteBtn').addEventListener('click', async () => {
+        if (!tmState.activeMsgId) return;
+        if (_IS_PROD && tmState.token) {
+          await fetch(`${TM_API}/messages/${tmState.activeMsgId}`, {
+            method: 'DELETE',
+            headers: { authorization: `Bearer ${tmState.token}` },
+          }).catch(() => {});
+        } else {
+          tmState.demoMessages = tmState.demoMessages.filter((x) => x.id !== tmState.activeMsgId);
+        }
+        $('tmReaderBox').classList.add('hidden');
+        fetchTmInbox();
+        showToast('Pesan dihapus');
+      });
 
       let fsSourceDataUrl = '';
       let fsTargetDataUrl = '';
@@ -1359,14 +1757,24 @@
               elapsedMs: Date.now() - start,
             };
           } else {
-            const res = await fetch('/api/faceswap', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                sourceBase64: fsSourceDataUrl,
-                targetBase64: fsTargetDataUrl,
-              }),
-            });
+            const [srcBlob, tgtBlob] = await Promise.all([
+              fetch(fsSourceDataUrl).then((r) => r.blob()),
+              fetch(fsTargetDataUrl).then((r) => r.blob()),
+            ]);
+            const fd = new FormData();
+            fd.append('source', srcBlob, 'source.jpg');
+            fd.append('target', tgtBlob, 'target.jpg');
+
+            const endpoints = [
+              'https://api-face-swap.vercel.app/api/faceswapai',
+              'https://api-face-swap.vercel.app/api/faceswap',
+            ];
+            let res;
+            for (const ep of endpoints) {
+              res = await fetch(ep, { method: 'POST', body: fd });
+              if (res.status !== 404) break;
+            }
+
             const rawText = await res.text();
             let json;
             try {
@@ -1382,12 +1790,20 @@
             resultData = json.data;
           }
 
-          if (!resultData?.outputDataUrl || !/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(resultData.outputDataUrl)) {
+          const outSrc =
+            (resultData?.outputDataUrl && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(resultData.outputDataUrl)
+              ? resultData.outputDataUrl
+              : null) ||
+            (Array.isArray(resultData?.outputUrls) && isSafeHttpUrl(resultData.outputUrls[0])
+              ? resultData.outputUrls[0]
+              : null);
+
+          if (!outSrc) {
             throw new Error('Format output gambar tidak valid');
           }
 
-          $('fsResultImg').src = resultData.outputDataUrl;
-          $('fsDownloadLink').href = resultData.outputDataUrl;
+          $('fsResultImg').src = outSrc;
+          $('fsDownloadLink').href = outSrc;
           $('fsElapsedTag').textContent = `${((resultData.elapsedMs || 0) / 1000).toFixed(1)}s`;
           $('fsResultBox').classList.remove('hidden');
           showToast('Face Swap selesai!');
