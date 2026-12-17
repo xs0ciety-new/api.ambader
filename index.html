@@ -946,7 +946,7 @@
                       <option value="pinterest">Pinterest (Gratis)</option>
                       <option value="freefire">Free Fire UID (Gratis)</option>
                       <option value="instagram">Instagram (API Key)</option>
-                      <option value="tiktok">TikTok (API Key)</option>
+                      <option value="tiktok">TikTok (Gratis)</option>
                       <option value="youtube">YouTube (API Key)</option>
                       <option value="discord">Discord ID (API Key)</option>
                     </select>
@@ -1892,7 +1892,7 @@
           $('stalkResultSubtitle').textContent = d.subtitle || '';
 
           const av = $('stalkAvatarImg');
-          if (typeof d.avatar === 'string' && d.avatar.startsWith('/api/v1/thumb?t=')) {
+          if (typeof d.avatar === 'string' && (d.avatar.startsWith('/api/v1/thumb?t=') || /^https?:\/\//i.test(d.avatar))) {
             av.src = d.avatar;
             av.classList.remove('hidden');
           } else {
