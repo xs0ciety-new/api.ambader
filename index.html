@@ -173,6 +173,101 @@
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0px var(--ink);
     }
+
+    /* ============================================================
+       DARK MODE (Neo-Brutalism Dark Theme)
+       ============================================================ */
+    html[data-theme="dark"] {
+      --bg: #121212;
+      --ink: #F4F1EA;
+      --white: #1E1E1E;
+      color-scheme: dark;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #121212;
+      color: #F4F1EA;
+      background-image: radial-gradient(#2D2D2D 1.25px, transparent 1.25px);
+    }
+
+    html[data-theme="dark"] header {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      border-bottom-color: #F4F1EA !important;
+    }
+
+    html[data-theme="dark"] .bg-white {
+      background-color: #1E1E1E !important;
+      color: #F4F1EA;
+    }
+
+    html[data-theme="dark"] .bg-\[\#F4F1EA\],
+    html[data-theme="dark"] .bg-\[\#F4F1EA\]\/95 {
+      background-color: #181818 !important;
+    }
+
+    html[data-theme="dark"] .border-\[\#0D0D0D\] {
+      border-color: #F4F1EA !important;
+    }
+
+    html[data-theme="dark"] .shadow-\[3px_3px_0px_\#0D0D0D\] {
+      box-shadow: 3px 3px 0px #F4F1EA !important;
+    }
+
+    html[data-theme="dark"] .shadow-\[4px_4px_0px_\#0D0D0D\] {
+      box-shadow: 4px 4px 0px #F4F1EA !important;
+    }
+
+    html[data-theme="dark"] .shadow-\[5px_5px_0px_\#0D0D0D\] {
+      box-shadow: 5px 5px 0px #F4F1EA !important;
+    }
+
+    html[data-theme="dark"] .text-neutral-800,
+    html[data-theme="dark"] .text-neutral-700,
+    html[data-theme="dark"] .text-neutral-600,
+    html[data-theme="dark"] .text-neutral-500 {
+      color: #C7C3BA !important;
+    }
+
+    html[data-theme="dark"] .border-neutral-300 {
+      border-color: #3A3A3A !important;
+    }
+
+    /* Keep high-contrast black text on bright Neo-Brutalist accent blocks */
+    html[data-theme="dark"] .bg-\[\#FFE600\],
+    html[data-theme="dark"] .bg-\[\#00E572\],
+    html[data-theme="dark"] .bg-\[\#C4B5FD\],
+    html[data-theme="dark"] .platform-chip.active,
+    html[data-theme="dark"] .format-card.selected {
+      color: #0D0D0D !important;
+    }
+
+    html[data-theme="dark"] .bg-\[\#FFE600\] .text-neutral-800,
+    html[data-theme="dark"] .bg-\[\#FFE600\] .text-neutral-700,
+    html[data-theme="dark"] .bg-\[\#FFE600\] .text-neutral-600,
+    html[data-theme="dark"] .bg-\[\#00E572\] .text-neutral-800,
+    html[data-theme="dark"] .bg-\[\#00E572\] .text-neutral-700,
+    html[data-theme="dark"] .bg-\[\#00E572\] .text-neutral-600 {
+      color: #1F1F1F !important;
+    }
+
+    html[data-theme="dark"] .brutal-input {
+      background-color: #141414;
+      color: #F4F1EA;
+    }
+
+    html[data-theme="dark"] .brutal-input::placeholder {
+      color: #8C887E;
+    }
+
+    html[data-theme="dark"] select.brutal-input option {
+      background-color: #1E1E1E;
+      color: #F4F1EA;
+    }
+
+    html[data-theme="dark"] #historyCount {
+      background-color: #FFE600 !important;
+      color: #0D0D0D !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -215,7 +310,7 @@
       <nav class="hidden md:flex items-center gap-6 font-bold text-sm uppercase tracking-wide">
         <a href="#downloader" class="hover:underline decoration-[3px] underline-offset-4">Downloader</a>
         <a href="#platforms" class="hover:underline decoration-[3px] underline-offset-4">Platform</a>
-        <a href="#security" class="hover:underline decoration-[3px] underline-offset-4">Keamanan</a>
+        <a href="#security" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav_security">Keamanan</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -223,9 +318,16 @@
           <span class="w-2 h-2 rounded-full bg-[#0D0D0D] inline-block animate-pulse"></span>
           <span id="modeBadgeText">ONLINE</span>
         </div>
+        <button id="langToggleBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-2.5 py-1.5 text-xs font-mono-tech font-bold uppercase" title="Ganti Bahasa / Switch Language" aria-label="Switch language">
+          ID
+        </button>
+        <button id="themeToggleBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-2.5 py-1.5 text-xs font-bold uppercase flex items-center gap-1" title="Mode Malam / Terang" aria-label="Toggle theme">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          <span id="themeLabel" class="hidden md:inline">Gelap</span>
+        </button>
         <button id="openHistoryBtn" type="button" class="brutal-btn bg-white px-3 py-1.5 text-xs font-bold uppercase flex items-center gap-1.5">
           <i data-lucide="history" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Riwayat</span>
+          <span class="hidden sm:inline" data-i18n="nav_history">Riwayat</span>
           <span id="historyCount" class="bg-[#0D0D0D] text-white font-mono-tech text-[10px] px-1.5 py-0.5">0</span>
         </button>
       </div>
@@ -247,13 +349,13 @@
           </div>
 
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-[0.95] tracking-tight uppercase">
-            UNDUH MEDIA
+            <span data-i18n="hero_line1">UNDUH MEDIA</span>
             <span class="inline-block bg-[#FFE600] border-[3px] border-[#0D0D0D] px-2 py-0.5 mt-1 shadow-[4px_4px_0px_#0D0D0D]">ALL PLATFORM</span>
-            TANPA AMPUN.
+            <span data-i18n="hero_line2">TANPA AMPUN.</span>
           </h1>
 
           <p class="text-base md:text-lg font-medium text-neutral-800 leading-relaxed">
-            Satu tautan untuk TikTok, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud. Diproses via server privat dengan enkripsi stream agar cepat, bersih, dan bebas iklan pop-up.
+            <span data-i18n="hero_desc">Satu tautan untuk TikTok, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud. Diproses via server privat dengan enkripsi stream agar cepat, bersih, dan bebas iklan pop-up.</span>
           </p>
 
           <div class="grid grid-cols-3 gap-3 pt-2">
@@ -262,11 +364,11 @@
               <div class="text-2xl font-bold">1000+</div>
             </div>
             <div class="brutal-box-sm p-3 bg-[#FFE600]">
-              <div class="font-mono-tech text-xs text-neutral-800 uppercase">Kualitas</div>
+              <div class="font-mono-tech text-xs text-neutral-800 uppercase" data-i18n="stat_quality">Kualitas</div>
               <div class="text-2xl font-bold">4K/MP3</div>
             </div>
             <div class="brutal-box-sm p-3 bg-[#00E572]">
-              <div class="font-mono-tech text-xs text-neutral-800 uppercase">Enkripsi</div>
+              <div class="font-mono-tech text-xs text-neutral-800 uppercase" data-i18n="stat_encryption">Enkripsi</div>
               <div class="text-2xl font-bold">HMAC</div>
             </div>
           </div>
@@ -302,8 +404,8 @@
             <!-- Utilities Menu Drawer -->
             <div id="utilitiesMenu" class="hidden mb-5 p-4 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#F4F1EA] space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono-tech text-[11px] font-bold uppercase text-neutral-700">PILIH FITUR UTILITAS</span>
-                <button id="menuCloseBtn" type="button" class="brutal-btn bg-white px-2.5 py-1 text-[11px] font-mono-tech font-bold">✕ TUTUP</button>
+                <span class="font-mono-tech text-[11px] font-bold uppercase text-neutral-700" data-i18n="menu_title">PILIH FITUR UTILITAS</span>
+                <button id="menuCloseBtn" type="button" class="brutal-btn bg-white px-2.5 py-1 text-[11px] font-mono-tech font-bold" data-i18n="btn_close">✕ TUTUP</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button id="menuDownloaderBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
@@ -347,8 +449,8 @@
                     <i data-lucide="stethoscope" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <div class="font-bold text-xs uppercase">Cek Dokter</div>
-                    <div class="font-mono-tech text-[10px] text-neutral-600">KKI (Captcha Manual) + Profil SATUSEHAT SDMK</div>
+                    <div class="font-bold text-xs uppercase" data-i18n="menu_dokter_title">Cek Dokter</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600" data-i18n="menu_dokter_desc">KKI (Captcha Manual) + Profil SATUSEHAT SDMK</div>
                   </div>
                 </button>
               </div>
@@ -376,7 +478,7 @@
                   type="url"
                   required
                   autocomplete="off"
-                  placeholder="Tempel tautan TikTok, IG, X, YouTube, Spotify, atau SoundCloud..."
+                  placeholder="Tempel tautan TikTok, IG, X, YouTube, Spotify, atau SoundCloud..." data-i18n-placeholder="url_placeholder"
                   class="brutal-input w-full px-4 py-4 pr-24 text-sm sm:text-base font-mono-tech"
                 />
                 <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
@@ -391,12 +493,12 @@
 
               <button id="extractBtn" type="submit" class="brutal-btn w-full bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white py-4 px-6 font-bold text-base sm:text-lg uppercase tracking-wide flex items-center justify-center gap-2.5">
                 <i data-lucide="zap" class="w-5 h-5"></i>
-                <span id="extractBtnText">EKSTRAK MEDIA SEKARANG</span>
+                <span id="extractBtnText" data-i18n="extract_btn">EKSTRAK MEDIA SEKARANG</span>
               </button>
             </form>
 
             <div class="mt-4 pt-4 border-t-2 border-dashed border-[#0D0D0D]">
-              <div class="font-mono-tech text-[11px] uppercase text-neutral-600 mb-2 font-bold">Uji Cepat (Contoh Tautan):</div>
+              <div class="font-mono-tech text-[11px] uppercase text-neutral-600 mb-2 font-bold" data-i18n="quick_test">Uji Cepat (Contoh Tautan):</div>
               <div class="flex flex-wrap gap-2">
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://www.tiktok.com/@ambader/video/7419283719283">TikTok</button>
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://www.instagram.com/reel/DC9xAmbaDer01/">IG Reel</button>
@@ -458,7 +560,7 @@
 
               <div class="mb-4">
                 <div class="font-mono-tech text-xs font-bold uppercase mb-2 flex items-center justify-between">
-                  <span>Pilih Kualitas &amp; Format:</span>
+                  <span data-i18n="choose_quality">Pilih Kualitas &amp; Format:</span>
                   <span id="formatCountLabel" class="text-neutral-600"></span>
                 </div>
                 <div id="formatList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -467,11 +569,11 @@
               <div class="flex flex-col sm:flex-row gap-3 pt-2">
                 <button id="downloadSelectedBtn" type="button" class="brutal-btn flex-1 bg-[#00E572] py-3.5 px-5 font-bold text-sm sm:text-base uppercase flex items-center justify-center gap-2">
                   <i data-lucide="download" class="w-5 h-5"></i>
-                  <span>UNDUH FILE SEKARANG</span>
+                  <span data-i18n="download_now">UNDUH FILE SEKARANG</span>
                 </button>
                 <button id="copyLinkBtn" type="button" class="brutal-btn bg-white py-3.5 px-4 font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-2">
                   <i data-lucide="copy" class="w-4 h-4"></i>
-                  <span>SALIN LINK</span>
+                  <span data-i18n="copy_link">SALIN LINK</span>
                 </button>
               </div>
             </div>
@@ -482,7 +584,7 @@
               <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
                 <button id="fsBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  <span>Kembali</span>
+                  <span data-i18n="btn_back">Kembali</span>
                 </button>
                 <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#FFE600] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">FACE SWAP AI</span>
               </div>
@@ -549,7 +651,7 @@
               <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
                 <button id="tmBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  <span>Kembali</span>
+                  <span data-i18n="btn_back">Kembali</span>
                 </button>
                 <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#C4B5FD] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">TEMP MAIL // INBOX</span>
               </div>
@@ -620,7 +722,7 @@
               <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
                 <button id="iqcBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  <span>Kembali</span>
+                  <span data-i18n="btn_back">Kembali</span>
                 </button>
                 <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#FF4D00] text-white border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">IQC // IPHONE CHAT</span>
               </div>
@@ -673,7 +775,7 @@
               <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
                 <button id="dokterBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  <span>Kembali</span>
+                  <span data-i18n="btn_back">Kembali</span>
                 </button>
                 <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#00E572] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">CEK DOKTER // KKI + SDMK</span>
               </div>
@@ -682,20 +784,20 @@
               <div class="brutal-box-sm p-4 bg-[#F4F1EA] space-y-3">
                 <div class="font-mono-tech text-[11px] font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="search" class="w-3.5 h-3.5"></i>
-                  <span>1. Cari Dokter di KKI (Isi Captcha Manual)</span>
+                  <span data-i18n="dokter_step1">1. Cari Dokter di KKI (Isi Captcha Manual)</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label for="dokterProfesiSelect" class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Profesi</label>
+                    <label for="dokterProfesiSelect" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="dokter_profesi">Profesi</label>
                     <select id="dokterProfesiSelect" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white">
                       <option value="1100">Dokter (1100)</option>
                       <option value="3106">Dokter Spesialis Urologi (3106)</option>
                     </select>
                   </div>
                   <div>
-                    <label for="dokterNameInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Nama Dokter</label>
-                    <input id="dokterNameInput" type="text" maxlength="100" placeholder="Contoh: Budi Santoso" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
+                    <label for="dokterNameInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="dokter_name">Nama Dokter</label>
+                    <input id="dokterNameInput" type="text" maxlength="100" placeholder="Contoh: Budi Santoso" data-i18n-placeholder="dokter_name_ph" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
                   </div>
                 </div>
 
@@ -711,14 +813,14 @@
                     </button>
                   </div>
                   <div class="flex-1">
-                    <label for="dokterCaptchaInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Kode Captcha</label>
-                    <input id="dokterCaptchaInput" type="text" maxlength="16" placeholder="Ketik karakter captcha" autocomplete="off" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
+                    <label for="dokterCaptchaInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="dokter_captcha_label">Kode Captcha</label>
+                    <input id="dokterCaptchaInput" type="text" maxlength="16" placeholder="Ketik karakter captcha" data-i18n-placeholder="dokter_captcha_ph" autocomplete="off" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
                   </div>
                 </div>
 
                 <button id="dokterSearchBtn" type="button" class="brutal-btn w-full bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white py-3 px-5 font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2">
                   <i data-lucide="search" class="w-4 h-4"></i>
-                  <span>CARI DOKTER DI KKI</span>
+                  <span data-i18n="dokter_search_btn">CARI DOKTER DI KKI</span>
                 </button>
               </div>
 
@@ -733,7 +835,7 @@
               <!-- Hasil Pencarian KKI -->
               <div id="dokterResultsBox" class="hidden brutal-box-sm p-4 bg-white space-y-2.5">
                 <div class="font-mono-tech text-[11px] font-bold uppercase flex items-center justify-between">
-                  <span>Hasil Pencarian KKI</span>
+                  <span data-i18n="dokter_results_title">Hasil Pencarian KKI</span>
                   <span id="dokterResultsCount" class="bg-[#0D0D0D] text-[#FFE600] px-2 py-0.5 rounded-md text-[10px]">0</span>
                 </div>
                 <div id="dokterResultsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
@@ -762,13 +864,13 @@
                   </div>
                   <div class="flex-1">
                     <label for="dokterDetailCaptchaInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Kode Captcha Detail</label>
-                    <input id="dokterDetailCaptchaInput" type="text" maxlength="16" placeholder="Ketik karakter captcha" autocomplete="off" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
+                    <input id="dokterDetailCaptchaInput" type="text" maxlength="16" placeholder="Ketik karakter captcha" data-i18n-placeholder="dokter_captcha_ph" autocomplete="off" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white" />
                   </div>
                 </div>
 
                 <button id="dokterFetchDetailBtn" type="button" class="brutal-btn w-full bg-[#00E572] py-2.5 px-4 font-bold text-xs uppercase flex items-center justify-center gap-2">
                   <i data-lucide="file-text" class="w-4 h-4"></i>
-                  <span>AMBIL DETAIL DOKTER KKI</span>
+                  <span data-i18n="dokter_detail_btn">AMBIL DETAIL DOKTER KKI</span>
                 </button>
               </div>
 
@@ -781,7 +883,7 @@
                 <div id="dokterDetailFields" class="space-y-1.5 text-xs font-mono-tech"></div>
                 <button id="dokterLoadSatusehatBtn" type="button" class="hidden brutal-btn w-full bg-[#FFE600] hover:bg-[#00E572] py-2.5 px-4 font-bold text-xs uppercase flex items-center justify-center gap-2">
                   <i data-lucide="badge-check" class="w-4 h-4"></i>
-                  <span>CEK PROFIL SATUSEHAT SDMK</span>
+                  <span data-i18n="dokter_satusehat_btn">CEK PROFIL SATUSEHAT SDMK</span>
                 </button>
               </div>
 
@@ -789,11 +891,11 @@
               <div class="brutal-box-sm p-4 bg-[#F4F1EA] space-y-2.5">
                 <div class="font-mono-tech text-[11px] font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                  <span>Atau Cek Langsung SATUSEHAT (By No. STR)</span>
+                  <span data-i18n="dokter_direct_str">Atau Cek Langsung SATUSEHAT (By No. STR)</span>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="dokterStrDirectInput" type="text" maxlength="40" placeholder="Masukkan Nomor STR (tanpa captcha)" class="brutal-input flex-1 px-3 py-2 text-xs font-mono-tech bg-white" />
-                  <button id="dokterStrDirectBtn" type="button" class="brutal-btn bg-[#00E572] px-4 py-2 font-mono-tech text-xs font-bold uppercase shrink-0">
+                  <input id="dokterStrDirectInput" type="text" maxlength="40" placeholder="Masukkan Nomor STR (tanpa captcha)" data-i18n-placeholder="dokter_str_ph" class="brutal-input flex-1 px-3 py-2 text-xs font-mono-tech bg-white" />
+                  <button id="dokterStrDirectBtn" type="button" class="brutal-btn bg-[#00E572] px-4 py-2 font-mono-tech text-xs font-bold uppercase shrink-0" data-i18n="dokter_check_str">
                     Cek STR
                   </button>
                 </div>
@@ -822,7 +924,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono-tech text-xs font-bold uppercase bg-[#FFE600] border-2 border-[#0D0D0D] px-2.5 py-1 inline-block mb-3">01 // MATRIX PLATFORM</span>
-            <h2 class="text-3xl md:text-4xl font-bold uppercase tracking-tight">Semua Sumber dalam Satu Mesin.</h2>
+            <h2 class="text-3xl md:text-4xl font-bold uppercase tracking-tight" data-i18n="platforms_title">Semua Sumber dalam Satu Mesin.</h2>
           </div>
           <p class="text-sm md:text-base text-neutral-700 max-w-md font-medium">
             Routing otomatis mendeteksi URL dan memilih parser tercepat tanpa membocorkan sumber eksternal ke pengguna.
@@ -2460,6 +2562,152 @@
 
       renderHistory();
     })();
+
+      // ============================================================
+      // THEME TOGGLE (LIGHT / DARK) & LANGUAGE SWITCHER (ID / EN)
+      // ============================================================
+      const I18N = {
+        id: {
+          nav_security: 'Keamanan',
+          nav_history: 'Riwayat',
+          hero_line1: 'UNDUH MEDIA',
+          hero_line2: 'TANPA AMPUN.',
+          hero_desc: 'Satu tautan untuk TikTok, Instagram, X, YouTube, Facebook, Spotify, dan SoundCloud. Diproses via server privat dengan enkripsi stream agar cepat, bersih, dan bebas iklan pop-up.',
+          stat_quality: 'Kualitas',
+          stat_encryption: 'Enkripsi',
+          menu_title: 'PILIH FITUR UTILITAS',
+          btn_close: '✕ TUTUP',
+          btn_back: 'Kembali',
+          url_placeholder: 'Tempel tautan TikTok, IG, X, YouTube, Spotify, atau SoundCloud...',
+          extract_btn: 'EKSTRAK MEDIA SEKARANG',
+          quick_test: 'Uji Cepat (Contoh Tautan):',
+          choose_quality: 'Pilih Kualitas & Format:',
+          download_now: 'UNDUH FILE SEKARANG',
+          copy_link: 'SALIN LINK',
+          platforms_title: 'Semua Sumber dalam Satu Mesin.',
+          menu_dokter_title: 'Cek Dokter',
+          menu_dokter_desc: 'KKI (Captcha Manual) + Profil SATUSEHAT SDMK',
+          dokter_step1: '1. Cari Dokter di KKI (Isi Captcha Manual)',
+          dokter_profesi: 'Profesi',
+          dokter_name: 'Nama Dokter',
+          dokter_name_ph: 'Contoh: Budi Santoso',
+          dokter_captcha_label: 'Kode Captcha',
+          dokter_captcha_ph: 'Ketik karakter captcha',
+          dokter_search_btn: 'CARI DOKTER DI KKI',
+          dokter_results_title: 'Hasil Pencarian KKI',
+          dokter_detail_btn: 'AMBIL DETAIL DOKTER KKI',
+          dokter_satusehat_btn: 'CEK PROFIL SATUSEHAT SDMK',
+          dokter_direct_str: 'Atau Cek Langsung SATUSEHAT (By No. STR)',
+          dokter_str_ph: 'Masukkan Nomor STR (tanpa captcha)',
+          dokter_check_str: 'Cek STR',
+          theme_dark: 'Gelap',
+          theme_light: 'Terang',
+        },
+        en: {
+          nav_security: 'Security',
+          nav_history: 'History',
+          hero_line1: 'DOWNLOAD MEDIA',
+          hero_line2: 'NO MERCY.',
+          hero_desc: 'One link for TikTok, Instagram, X, YouTube, Facebook, Spotify, and SoundCloud. Processed through a private server with encrypted stream proxy so downloads stay fast, clean, and ad-free.',
+          stat_quality: 'Quality',
+          stat_encryption: 'Encryption',
+          menu_title: 'CHOOSE UTILITY',
+          btn_close: '✕ CLOSE',
+          btn_back: 'Back',
+          url_placeholder: 'Paste a TikTok, IG, X, YouTube, Spotify, or SoundCloud link...',
+          extract_btn: 'EXTRACT MEDIA NOW',
+          quick_test: 'Quick Test (Sample Links):',
+          choose_quality: 'Choose Quality & Format:',
+          download_now: 'DOWNLOAD FILE NOW',
+          copy_link: 'COPY LINK',
+          platforms_title: 'Every Source in One Engine.',
+          menu_dokter_title: 'Doctor Lookup',
+          menu_dokter_desc: 'KKI (Manual Captcha) + SATUSEHAT SDMK Profile',
+          dokter_step1: '1. Search Doctor on KKI (Manual Captcha)',
+          dokter_profesi: 'Profession',
+          dokter_name: 'Doctor Name',
+          dokter_name_ph: 'Example: Budi Santoso',
+          dokter_captcha_label: 'Captcha Code',
+          dokter_captcha_ph: 'Type captcha characters',
+          dokter_search_btn: 'SEARCH DOCTOR ON KKI',
+          dokter_results_title: 'KKI Search Results',
+          dokter_detail_btn: 'FETCH KKI DOCTOR DETAIL',
+          dokter_satusehat_btn: 'CHECK SATUSEHAT SDMK PROFILE',
+          dokter_direct_str: 'Or Check SATUSEHAT Directly (By STR No.)',
+          dokter_str_ph: 'Enter STR Number (no captcha)',
+          dokter_check_str: 'Check STR',
+          theme_dark: 'Dark',
+          theme_light: 'Light',
+        },
+      };
+
+      function getSavedLang() {
+        try {
+          return localStorage.getItem('ambader_lang') === 'en' ? 'en' : 'id';
+        } catch (_) {
+          return 'id';
+        }
+      }
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem('ambader_theme') === 'dark' ? 'dark' : 'light';
+        } catch (_) {
+          return 'light';
+        }
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const lang = getSavedLang();
+        const dict = I18N[lang] || I18N.id;
+        const themeLabel = $('themeLabel');
+        if (themeLabel) themeLabel.textContent = isDark ? dict.theme_light : dict.theme_dark;
+        const icon = $('themeIcon');
+        if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        try { localStorage.setItem('ambader_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      }
+
+      function applyLang(lang) {
+        const code = lang === 'en' ? 'en' : 'id';
+        const dict = I18N[code];
+        document.documentElement.setAttribute('lang', code);
+        const langBtn = $('langToggleBtn');
+        if (langBtn) langBtn.textContent = code.toUpperCase();
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+
+        try { localStorage.setItem('ambader_lang', code); } catch (_) {}
+        applyTheme(getSavedTheme());
+      }
+
+      if ($('themeToggleBtn')) {
+        $('themeToggleBtn').addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      }
+
+      if ($('langToggleBtn')) {
+        $('langToggleBtn').addEventListener('click', () => {
+          const next = getSavedLang() === 'en' ? 'id' : 'en';
+          applyLang(next);
+        });
+      }
+
+      applyLang(getSavedLang());
   </script>
 </body>
 </html>
