@@ -322,7 +322,7 @@
           ID
         </button>
         <button id="themeToggleBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-2.5 py-1.5 text-xs font-bold uppercase flex items-center gap-1" title="Mode Malam / Terang" aria-label="Toggle theme">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          <span id="themeIconWrap" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4"></i></span>
           <span id="themeLabel" class="hidden md:inline">Gelap</span>
         </button>
         <button id="openHistoryBtn" type="button" class="brutal-btn bg-white px-3 py-1.5 text-xs font-bold uppercase flex items-center gap-1.5">
@@ -902,14 +902,18 @@
               </div>
 
               <!-- Hasil Profil SATUSEHAT -->
-              <div id="dokterSatusehatBox" class="hidden brutal-box-sm p-4 bg-white space-y-3">
-                <div class="font-mono-tech text-xs font-bold uppercase pb-2 border-b-2 border-[#0D0D0D]">
+              <div id="dokterSatusehatBox" class="hidden brutal-box-sm p-4 bg-white space-y-4">
+                <div class="font-mono-tech text-xs font-bold uppercase pb-2 border-b-2 border-[#0D0D0D] text-center">
                   Profil SDMK SATUSEHAT
                 </div>
-                <div class="flex flex-col sm:flex-row gap-4 items-start">
-                  <img id="dokterSatusehatPhoto" src="" alt="Foto Profil Nakes" class="hidden w-28 h-36 object-cover border-[2.5px] border-[#0D0D0D] rounded-xl shadow-[3px_3px_0px_#0D0D0D] bg-[#F4F1EA] shrink-0" />
-                  <div id="dokterSatusehatFields" class="flex-1 w-full space-y-1.5 text-xs font-mono-tech"></div>
+                <div id="dokterSatusehatPhotoWrap" class="hidden flex flex-col items-center gap-2">
+                  <button id="dokterSatusehatPhotoBtn" type="button" class="group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] border-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] bg-[#F4F1EA] cursor-zoom-in transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE600]" title="Klik untuk lihat foto penuh" aria-label="Lihat foto profil penuh">
+                    <img id="dokterSatusehatPhoto" src="" alt="Foto Profil Dokter" class="w-full h-full object-cover object-top" />
+                    <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-[#0D0D0D]/75 text-[#FFE600] font-mono-tech text-[9px] font-bold uppercase py-0.5 opacity-90 group-hover:opacity-100">Zoom</span>
+                  </button>
+                  <span class="font-mono-tech text-[10px] text-neutral-600" data-i18n="dokter_photo_hint">Klik foto untuk lihat penuh</span>
                 </div>
+                <div id="dokterSatusehatFields" class="w-full space-y-1.5 text-xs font-mono-tech"></div>
               </div>
             </div>
 
@@ -1944,13 +1948,17 @@
 
         try {
           const data = await callDokterApi({ action: 'satusehat', noStr: clean });
+          const photoWrap = $('dokterSatusehatPhotoWrap');
           const photo = $('dokterSatusehatPhoto');
+          const modalImg = $('dokterPhotoModalImg');
           if (isSafeDataImage(data.fotoDataUrl)) {
             photo.src = data.fotoDataUrl;
-            photo.classList.remove('hidden');
+            modalImg.src = data.fotoDataUrl;
+            photoWrap.classList.remove('hidden');
           } else {
-            photo.classList.add('hidden');
+            photoWrap.classList.add('hidden');
             photo.removeAttribute('src');
+            modalImg.removeAttribute('src');
           }
           renderKeyValueRows($('dokterSatusehatFields'), data.profile);
           $('dokterSatusehatBox').classList.remove('hidden');
@@ -2057,6 +2065,27 @@
 
       $('dokterStrDirectBtn').addEventListener('click', () => {
         fetchSatusehatProfile($('dokterStrDirectInput').value);
+      });
+
+      function closeDokterPhotoModal() {
+        $('dokterPhotoModal').classList.add('hidden');
+      }
+
+      $('dokterSatusehatPhotoBtn').addEventListener('click', () => {
+        const srcUrl = $('dokterPhotoModalImg').getAttribute('src') || '';
+        if (isSafeDataImage(srcUrl)) {
+          $('dokterPhotoModal').classList.remove('hidden');
+        }
+      });
+
+      $('dokterPhotoModalClose').addEventListener('click', closeDokterPhotoModal);
+      $('dokterPhotoModal').addEventListener('click', (e) => {
+        if (e.target === $('dokterPhotoModal')) closeDokterPhotoModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !$('dokterPhotoModal').classList.contains('hidden')) {
+          closeDokterPhotoModal();
+        }
       });
 
       $('iqcSubmitBtn').addEventListener('click', async () => {
@@ -2565,6 +2594,8 @@
 
       // ============================================================
       // THEME TOGGLE (LIGHT / DARK) & LANGUAGE SWITCHER (ID / EN)
+    (() => {
+      const $el = (id) => document.getElementById(id);
       // ============================================================
       const I18N = {
         id: {
@@ -2600,6 +2631,7 @@
           dokter_direct_str: 'Atau Cek Langsung SATUSEHAT (By No. STR)',
           dokter_str_ph: 'Masukkan Nomor STR (tanpa captcha)',
           dokter_check_str: 'Cek STR',
+          dokter_photo_hint: 'Klik foto untuk lihat penuh',
           theme_dark: 'Gelap',
           theme_light: 'Terang',
         },
@@ -2636,6 +2668,7 @@
           dokter_direct_str: 'Or Check SATUSEHAT Directly (By STR No.)',
           dokter_str_ph: 'Enter STR Number (no captcha)',
           dokter_check_str: 'Check STR',
+          dokter_photo_hint: 'Click photo to view full size',
           theme_dark: 'Dark',
           theme_light: 'Light',
         },
@@ -2662,10 +2695,16 @@
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
         const lang = getSavedLang();
         const dict = I18N[lang] || I18N.id;
-        const themeLabel = $('themeLabel');
+        const themeLabel = $el('themeLabel');
         if (themeLabel) themeLabel.textContent = isDark ? dict.theme_light : dict.theme_dark;
-        const icon = $('themeIcon');
-        if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        const wrap = $el('themeIconWrap');
+        if (wrap) {
+          wrap.textContent = '';
+          const iconEl = document.createElement('i');
+          iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+          iconEl.className = 'w-4 h-4';
+          wrap.appendChild(iconEl);
+        }
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
         }
@@ -2676,7 +2715,7 @@
         const code = lang === 'en' ? 'en' : 'id';
         const dict = I18N[code];
         document.documentElement.setAttribute('lang', code);
-        const langBtn = $('langToggleBtn');
+        const langBtn = $el('langToggleBtn');
         if (langBtn) langBtn.textContent = code.toUpperCase();
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -2693,21 +2732,32 @@
         applyTheme(getSavedTheme());
       }
 
-      if ($('themeToggleBtn')) {
-        $('themeToggleBtn').addEventListener('click', () => {
+      if ($el('themeToggleBtn')) {
+        $el('themeToggleBtn').addEventListener('click', () => {
           const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
         });
       }
 
-      if ($('langToggleBtn')) {
-        $('langToggleBtn').addEventListener('click', () => {
+      if ($el('langToggleBtn')) {
+        $el('langToggleBtn').addEventListener('click', () => {
           const next = getSavedLang() === 'en' ? 'id' : 'en';
           applyLang(next);
         });
       }
 
       applyLang(getSavedLang());
+    })();
   </script>
+
+  <!-- LIGHTBOX FOTO PROFIL DOKTER -->
+  <div id="dokterPhotoModal" class="hidden fixed inset-0 z-[100] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Foto Profil Dokter">
+    <div class="relative max-w-[92vw] max-h-[90vh] flex flex-col items-center gap-3">
+      <button id="dokterPhotoModalClose" type="button" class="brutal-btn self-end bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white px-3 py-1.5 font-mono-tech text-xs font-bold uppercase" data-i18n="btn_close">
+        ✕ TUTUP
+      </button>
+      <img id="dokterPhotoModalImg" src="" alt="Foto Profil Dokter Penuh" class="max-w-[92vw] max-h-[80vh] object-contain border-[3px] border-[#F4F1EA] rounded-2xl shadow-[6px_6px_0px_#FFE600] bg-[#121212]" />
+    </div>
+  </div>
 </body>
 </html>
