@@ -305,7 +305,7 @@
                 <span class="font-mono-tech text-[11px] font-bold uppercase text-neutral-700">PILIH FITUR UTILITAS</span>
                 <button id="menuCloseBtn" type="button" class="brutal-btn bg-white px-2.5 py-1 text-[11px] font-mono-tech font-bold">✕ TUTUP</button>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button id="menuDownloaderBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
                   <div class="w-9 h-9 rounded-lg bg-[#00E572] border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
                     <i data-lucide="download-cloud" class="w-4 h-4"></i>
@@ -333,6 +333,15 @@
                     <div class="font-mono-tech text-[10px] text-neutral-600">Inbox Instan</div>
                   </div>
                 </button>
+                <button id="menuIqcBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#FF4D00] text-white border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-xs uppercase">IQC Chat</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600">iPhone Quote</div>
+                  </div>
+                </button>
               </div>
             </div>
 
@@ -347,6 +356,7 @@
               <span data-plat="spotify" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Spotify</span>
               <span data-plat="soundcloud" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">SoundCloud</span>
               <span data-plat="capcut" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">CapCut</span>
+              <span data-plat="videy" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Videy</span>
               <span data-plat="universal" class="platform-chip bg-white px-2.5 py-1 text-xs font-mono-tech font-bold uppercase">Universal</span>
             </div>
 
@@ -386,6 +396,7 @@
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT">Spotify</button>
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://soundcloud.com/ambader-audio/midnight-brutalism">SoundCloud</button>
                 <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://www.capcut.com/tv2/ZSGPhpSDN/">CapCut</button>
+                <button type="button" class="sample-btn text-xs font-mono-tech border-2 border-[#0D0D0D] bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-bold" data-url="https://videy.co/v?id=7ZH1ZRIF">Videy</button>
               </div>
             </div>
 
@@ -592,6 +603,59 @@
                 </div>
                 <div id="tmVerifyBar" class="hidden flex flex-wrap gap-2"></div>
                 <pre id="tmMsgBody" class="whitespace-pre-wrap break-words font-mono-tech text-xs bg-[#F4F1EA] p-3 border-2 border-[#0D0D0D] rounded-xl max-h-64 overflow-y-auto"></pre>
+              </div>
+            </div>
+
+            <!-- IQC CHAT MAKER PANEL -->
+            <div id="iqcPanel" class="hidden space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
+                <button id="iqcBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Kembali</span>
+                </button>
+                <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#FF4D00] text-white border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">IQC // IPHONE CHAT</span>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="font-mono-tech text-[11px] font-bold uppercase block mb-1.5">Teks Chat</label>
+                  <textarea id="iqcTextInput" rows="3" maxlength="300" placeholder="Contoh: Hai cantik, lagi ngapain?" class="brutal-input w-full px-3.5 py-3 text-sm font-mono-tech resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Provider</label>
+                    <input id="iqcProviderInput" type="text" value="INDOSAT" maxlength="20" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech" />
+                  </div>
+                  <div>
+                    <label class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Jam (WIB)</label>
+                    <input id="iqcJamInput" type="text" placeholder="Auto" maxlength="5" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech" />
+                  </div>
+                  <div>
+                    <label class="font-mono-tech text-[10px] font-bold uppercase block mb-1">Baterai (%)</label>
+                    <input id="iqcBateraiInput" type="number" min="1" max="100" value="100" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech" />
+                  </div>
+                </div>
+
+                <button id="iqcSubmitBtn" type="button" class="brutal-btn w-full bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-wide flex items-center justify-center gap-2">
+                  <i data-lucide="smartphone" class="w-5 h-5"></i>
+                  <span>BUAT GAMBAR IQC</span>
+                </button>
+              </div>
+
+              <div id="iqcLoadingBox" class="hidden p-4 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FFE600] font-mono-tech text-xs font-bold uppercase flex items-center justify-between">
+                <span>MEMBUAT GAMBAR IQC...</span>
+                <span id="iqcTimer">0.0s</span>
+              </div>
+
+              <div id="iqcErrorBox" class="hidden p-4 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FF4D00] text-white font-mono-tech text-xs font-bold"></div>
+
+              <div id="iqcResultBox" class="hidden pt-4 border-t-[3px] border-[#0D0D0D] space-y-3">
+                <img id="iqcResultImg" src="" alt="Hasil IQC Chat" class="w-full max-h-96 object-contain border-[3px] border-[#0D0D0D] rounded-xl shadow-[5px_5px_0px_#0D0D0D] bg-black" />
+                <a id="iqcDownloadLink" href="#" download="AmbaDer_IQC.png" class="brutal-btn w-full bg-[#00E572] py-3.5 px-5 font-bold text-sm uppercase flex items-center justify-center gap-2">
+                  <i data-lucide="download" class="w-5 h-5"></i>
+                  <span>UNDUH GAMBAR IQC</span>
+                </a>
               </div>
             </div>
 
@@ -903,6 +967,7 @@
         if (/open\.spotify\.com|spotify\.link/.test(u)) return 'spotify';
         if (/soundcloud\.com|on\.soundcloud\.com/.test(u)) return 'soundcloud';
         if (/capcut\.com/.test(u)) return 'capcut';
+        if (/videy\.co/.test(u)) return 'videy';
         if (isSafeHttpUrl(u)) return 'universal';
         return null;
       }
@@ -1384,6 +1449,7 @@
         $('downloaderPanel').classList.toggle('hidden', mode !== 'downloader');
         $('faceSwapPanel').classList.toggle('hidden', mode !== 'faceswap');
         $('tempMailPanel').classList.toggle('hidden', mode !== 'tempmail');
+        $('iqcPanel').classList.toggle('hidden', mode !== 'iqc');
 
         if (mode === 'faceswap') {
           $('consoleActiveLabel').textContent = 'MODE: FACE SWAP AI';
@@ -1392,6 +1458,9 @@
           $('consoleActiveLabel').textContent = 'MODE: TEMP MAIL';
           $('detectedPlatformTag').textContent = 'UTILITY: TEMP MAIL';
           initTempMail();
+        } else if (mode === 'iqc') {
+          $('consoleActiveLabel').textContent = 'MODE: IQC CHAT';
+          $('detectedPlatformTag').textContent = 'UTILITY: IQC';
         } else {
           $('consoleActiveLabel').textContent = 'MODE: MEDIA DOWNLOADER';
           updatePlatformHighlight($('urlInput').value.trim());
@@ -1410,6 +1479,88 @@
       $('menuTempMailBtn').addEventListener('click', () => switchConsoleMode('tempmail'));
       $('fsBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
       $('tmBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('menuIqcBtn').addEventListener('click', () => switchConsoleMode('iqc'));
+      $('iqcBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+
+      $('iqcSubmitBtn').addEventListener('click', async () => {
+        $('iqcErrorBox').classList.add('hidden');
+        $('iqcResultBox').classList.add('hidden');
+
+        const text = $('iqcTextInput').value.trim();
+        if (!text) {
+          $('iqcErrorBox').textContent = 'Masukkan teks chat terlebih dahulu.';
+          $('iqcErrorBox').classList.remove('hidden');
+          return;
+        }
+
+        const provider = $('iqcProviderInput').value.trim() || 'INDOSAT';
+        const jam = $('iqcJamInput').value.trim();
+        const baterai = parseInt($('iqcBateraiInput').value || '100', 10) || 100;
+
+        $('iqcLoadingBox').classList.remove('hidden');
+        $('iqcSubmitBtn').disabled = true;
+        const start = Date.now();
+        const timer = setInterval(() => {
+          $('iqcTimer').textContent = `${((Date.now() - start) / 1000).toFixed(1)}s`;
+        }, 100);
+
+        try {
+          if (!_IS_PROD) {
+            await new Promise((r) => setTimeout(r, 600));
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 360;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0D0D0D';
+            ctx.fillRect(0, 0, 640, 360);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(`${provider}   ${jam || '18:20'}   ${baterai}%`, 36, 48);
+            ctx.fillStyle = '#00E572';
+            ctx.fillRect(36, 120, 568, 120);
+            ctx.fillStyle = '#0D0D0D';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(text.slice(0, 32), 60, 190);
+            const demoUrl = canvas.toDataURL('image/png');
+            $('iqcResultImg').src = demoUrl;
+            $('iqcDownloadLink').href = demoUrl;
+            $('iqcResultBox').classList.remove('hidden');
+            showToast('Gambar IQC dibuat (Preview Mode)');
+            return;
+          }
+
+          const res = await fetch('/api/iqc', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, provider, jam, baterai }),
+          });
+          const rawText = await res.text();
+          let json;
+          try {
+            json = JSON.parse(rawText);
+          } catch {
+            throw new Error(`Respons server tidak valid (HTTP ${res.status})`);
+          }
+          if (!res.ok || !json.success || !json.data?.outputDataUrl) {
+            throw new Error(json.error || `HTTP ${res.status}`);
+          }
+          const out = json.data.outputDataUrl;
+          if (!/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(out)) {
+            throw new Error('Format output gambar tidak valid');
+          }
+          $('iqcResultImg').src = out;
+          $('iqcDownloadLink').href = out;
+          $('iqcResultBox').classList.remove('hidden');
+          showToast('Gambar IQC berhasil dibuat!');
+        } catch (err) {
+          $('iqcErrorBox').textContent = err.message || 'Gagal membuat gambar IQC.';
+          $('iqcErrorBox').classList.remove('hidden');
+        } finally {
+          clearInterval(timer);
+          $('iqcLoadingBox').classList.add('hidden');
+          $('iqcSubmitBtn').disabled = false;
+        }
+      });
 
       // --- TEMP MAIL (mail.tm) ---
       const TM_API = 'https://api.mail.tm';
@@ -1781,7 +1932,7 @@
             fd.append('target', tgtBlob, 'target.jpg');
 
             const endpoints = [
-              'https://api-face-swap.vercel.app/api/faceswap',
+              'https://api-face-swap.vercel.app/api/faceswapai',
               'https://api-face-swap.vercel.app/api/faceswap',
             ];
             let res;
