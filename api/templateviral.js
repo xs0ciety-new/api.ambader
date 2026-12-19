@@ -5,8 +5,10 @@ const ALLOWED_MODES = new Set([
   'templates',
   'job',
   'blueprint',
+  'package',
   'resolve_queue',
   'import_status',
+  'render_status',
   'healthz',
   'resolve',
   'import',
@@ -33,6 +35,11 @@ function rewriteBlueprintUrls(bp, backendUrl) {
   if (Array.isArray(copy.slots)) {
     copy.slots = copy.slots.map((s) =>
       s && typeof s === 'object' ? { ...s, placeholderUrl: prefixProxyUrl(s.placeholderUrl, backendUrl) } : s
+    );
+  }
+  if (Array.isArray(copy.audioUrls)) {
+    copy.audioUrls = copy.audioUrls.map((a) =>
+      a && typeof a === 'object' ? { ...a, url: prefixProxyUrl(a.url, backendUrl) } : a
     );
   }
   return copy;
@@ -91,6 +98,7 @@ module.exports = async function handler(req, res) {
     cursor: body.cursor !== undefined && body.cursor !== null ? String(body.cursor).slice(0, 120) : undefined,
     pageParam: typeof body.pageParam === 'string' ? body.pageParam.trim().slice(0, 32) : undefined,
     id: typeof body.id === 'string' || typeof body.id === 'number' ? String(body.id).trim().slice(0, 120) : undefined,
+    packageId: typeof body.packageId === 'string' || typeof body.packageId === 'number' ? String(body.packageId).trim().slice(0, 120) : undefined,
     edit: body.edit === true || body.edit === '1',
     url: typeof body.url === 'string' ? body.url.trim().slice(0, 600) : undefined,
     key: typeof body.key === 'string' ? body.key.trim().slice(0, 120) : undefined,
@@ -104,6 +112,14 @@ module.exports = async function handler(req, res) {
   const headerCookie = req.headers?.['x-tv-cookie'];
   if (typeof headerCookie === 'string' && headerCookie.trim()) {
     payloadBody.cookie = headerCookie.trim().slice(0, 2048);
+  }
+  const visitorCookie = req.headers?.['x-tv-visitor'];
+  if (typeof visitorCookie === 'string' && visitorCookie.trim()) {
+    payloadBody.visitorCookie = visitorCookie.trim().slice(0, 1024);
+  }
+  const guestCookie = req.headers?.['x-tv-guest'];
+  if (typeof guestCookie === 'string' && guestCookie.trim()) {
+    payloadBody.guestCookie = guestCookie.trim().slice(0, 1024);
   }
 
   try {
