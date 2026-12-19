@@ -1051,6 +1051,10 @@
                     <button id="tvCheckImportBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase hidden">Cek Status Import</button>
                   </div>
                 </div>
+                <div id="tvPresetsWrap" class="hidden brutal-box-sm p-3.5 bg-white space-y-2">
+                  <div class="font-mono-tech text-[10px] font-bold uppercase">Preset / Template Ditemukan</div>
+                  <div id="tvPresetsList" class="space-y-2"></div>
+                </div>
                 <pre id="tvResultPre" class="hidden p-3 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#0D0D0D] text-[#00E572] font-mono-tech text-[11px] overflow-x-auto max-h-80 whitespace-pre-wrap break-all"></pre>
               </div>
 
@@ -1976,6 +1980,7 @@
         initialized: false,
         nextCursor: null,
         lastResolveKey: null,
+        lastResolveResult: null,
         lastImportId: null,
       };
 
@@ -2182,6 +2187,73 @@
         $('tvDetailMedia').replaceChildren();
       });
 
+      function renderTvPresets(resolveResult) {
+        const wrap = $('tvPresetsWrap');
+        const list = $('tvPresetsList');
+        list.replaceChildren();
+        const presets = Array.isArray(resolveResult?.presets) ? resolveResult.presets : [];
+        if (!presets.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        presets.forEach((p, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2 border-2 border-[#0D0D0D] rounded-lg bg-[#F4F1EA]';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+
+          const title = document.createElement('div');
+          title.className = 'font-bold text-[11px] truncate';
+          title.textContent = String(p?.title || p?.name || p?.label || p?.app || `Preset #${idx + 1}`);
+
+          const sub = document.createElement('div');
+          sub.className = 'font-mono-tech text-[9px] text-neutral-600 truncate';
+          const presetUrl = p?.url || p?.link || p?.template_url || '';
+          sub.textContent = [p?.app || p?.platform, presetUrl].filter(Boolean).join(' · ') || 'URL tidak tersedia';
+
+          info.appendChild(title);
+          info.appendChild(sub);
+          row.appendChild(info);
+
+          if (presetUrl && /^https?:\/\//i.test(presetUrl)) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'brutal-btn bg-[#C4B5FD] hover:bg-[#FFE600] px-2.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase shrink-0';
+            btn.textContent = 'Import';
+            btn.addEventListener('click', () => runTvImport(presetUrl, resolveResult?.post || null));
+            row.appendChild(btn);
+          }
+
+          list.appendChild(row);
+        });
+        wrap.classList.remove('hidden');
+      }
+
+      async function runTvImport(targetUrl, sourcePost = null) {
+        hideTvError();
+        if (!/^https?:\/\/.+/i.test(targetUrl)) {
+          showTvError('Masukkan URL preset/template yang valid (http/https).');
+          return;
+        }
+        showTvStatus('Mengirim import template...');
+        try {
+          const payload = { mode: 'import', url: targetUrl };
+          if (sourcePost && typeof sourcePost === 'object') {
+            payload.source_post = sourcePost;
+          }
+          const json = await callTemplateViral(payload);
+          tvState.lastImportId = json.data?.id || json.data?.import_id || null;
+          $('tvCheckImportBtn').classList.toggle('hidden', !tvState.lastImportId);
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal mengimport template.');
+        }
+      }
+
       $('tvResolveBtn').addEventListener('click', async () => {
         hideTvError();
         const url = $('tvLinkInput').value.trim();
@@ -2193,7 +2265,9 @@
         try {
           const json = await callTemplateViral({ mode: 'resolve', url });
           tvState.lastResolveKey = json.data?.key || null;
+          tvState.lastResolveResult = json.data?.result || null;
           $('tvCheckQueueBtn').classList.toggle('hidden', !tvState.lastResolveKey);
+          renderTvPresets(tvState.lastResolveResult);
           $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
           $('tvResultPre').classList.remove('hidden');
           hideTvStatus();
@@ -2218,25 +2292,9 @@
         }
       });
 
-      $('tvImportBtn').addEventListener('click', async () => {
-        hideTvError();
+      $('tvImportBtn').addEventListener('click', () => {
         const url = $('tvLinkInput').value.trim();
-        if (!/^https?:\/\/.+/i.test(url)) {
-          showTvError('Masukkan URL yang valid (http/https).');
-          return;
-        }
-        showTvStatus('Mengirim import template...');
-        try {
-          const json = await callTemplateViral({ mode: 'import', url });
-          tvState.lastImportId = json.data?.id || json.data?.import_id || null;
-          $('tvCheckImportBtn').classList.toggle('hidden', !tvState.lastImportId);
-          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
-          $('tvResultPre').classList.remove('hidden');
-          hideTvStatus();
-        } catch (err) {
-          hideTvStatus();
-          showTvError(err.message || 'Gagal mengimport template.');
-        }
+        runTvImport(url, tvState.lastResolveResult?.post || null);
       });
 
       $('tvCheckImportBtn').addEventListener('click', async () => {
