@@ -1045,11 +1045,22 @@
                   <label for="tvLinkInput" class="font-mono-tech text-[11px] font-bold uppercase block">URL Template / Post</label>
                   <input id="tvLinkInput" type="url" maxlength="500" placeholder="https://..." class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
                   <div class="flex flex-wrap gap-2">
-                    <button id="tvResolveBtn" type="button" class="brutal-btn bg-[#00E572] hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Resolve Link</button>
+                    <button id="tvCreateBtn" type="button" class="brutal-btn bg-[#FFE600] hover:bg-[#00E572] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Create Template</button>
+                    <button id="tvResolveBtn" type="button" class="brutal-btn bg-[#00E572] hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Resolve Only</button>
                     <button id="tvImportBtn" type="button" class="brutal-btn bg-[#C4B5FD] hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Import</button>
                     <button id="tvCheckQueueBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase hidden">Cek Antrian</button>
                     <button id="tvCheckImportBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase hidden">Cek Status Import</button>
                   </div>
+                </div>
+                <div id="tvBlueprintCard" class="hidden brutal-box-sm p-3.5 bg-white space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#0D0D0D]">
+                    <div id="tvBpTitle" class="font-bold text-xs uppercase truncate">Template</div>
+                    <span id="tvBpStage" class="font-mono-tech text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-[#0D0D0D] rounded bg-[#00E572]">READY</span>
+                  </div>
+                  <div id="tvBpMedia" class="hidden"></div>
+                  <div id="tvBpCounts" class="font-mono-tech text-[10px] font-bold uppercase text-neutral-700"></div>
+                  <div id="tvBpSlots" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                  <div id="tvBpNote" class="font-mono-tech text-[10px] text-neutral-600"></div>
                 </div>
                 <div id="tvPresetsWrap" class="hidden brutal-box-sm p-3.5 bg-white space-y-2">
                   <div class="font-mono-tech text-[10px] font-bold uppercase">Preset / Template Ditemukan</div>
@@ -2253,6 +2264,116 @@
           showTvError(err.message || 'Gagal mengimport template.');
         }
       }
+
+      function renderTvBlueprint(data) {
+        const card = $('tvBlueprintCard');
+        const media = $('tvBpMedia');
+        const slotsEl = $('tvBpSlots');
+        const tpl = data?.template || null;
+        const bp = data?.blueprint || null;
+        if (!tpl && !bp) {
+          card.classList.add('hidden');
+          return;
+        }
+        const title = tpl?.title || tpl?.name || bp?.meta?.title || bp?.id || tpl?.id || 'Template';
+        $('tvBpTitle').textContent = String(title);
+        $('tvBpStage').textContent = String(data?.stage || 'READY').replace(/_/g, ' ').toUpperCase();
+
+        media.replaceChildren();
+        const previewUrl = bp?.previewUrl || tpl?.previewUrl || '';
+        const coverUrl = bp?.coverUrl || tpl?.coverUrl || '';
+        if (previewUrl) {
+          const vid = document.createElement('video');
+          vid.src = previewUrl;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.className = 'w-full max-h-72 bg-black border-2 border-[#0D0D0D] rounded-lg';
+          media.appendChild(vid);
+          media.classList.remove('hidden');
+        } else if (coverUrl) {
+          const img = document.createElement('img');
+          img.src = coverUrl;
+          img.alt = String(title);
+          img.className = 'max-h-72 mx-auto border-2 border-[#0D0D0D] rounded-lg';
+          media.appendChild(img);
+          media.classList.remove('hidden');
+        } else {
+          media.classList.add('hidden');
+        }
+
+        const counts = bp?.counts || {};
+        const engine = bp?.engine || tpl?.app || data?.preset?.app || '';
+        $('tvBpCounts').textContent = [
+          engine ? `Engine: ${String(engine).toUpperCase()}` : '',
+          counts.slots !== undefined ? `Slot: ${counts.slots}` : '',
+          counts.texts !== undefined ? `Teks: ${counts.texts}` : '',
+          counts.media !== undefined ? `Media: ${counts.media}` : '',
+        ].filter(Boolean).join(' · ') || 'Detail template dimuat.';
+
+        slotsEl.replaceChildren();
+        const slots = Array.isArray(bp?.slots) ? bp.slots : [];
+        if (slots.length) {
+          slots.forEach((s) => {
+            const tile = document.createElement('div');
+            tile.className = 'border-2 border-[#0D0D0D] rounded-lg overflow-hidden bg-[#F4F1EA] flex flex-col';
+            if (s.placeholderUrl) {
+              const img = document.createElement('img');
+              img.src = s.placeholderUrl;
+              img.alt = `Slot ${s.index}`;
+              img.loading = 'lazy';
+              img.className = 'w-full aspect-square object-cover';
+              tile.appendChild(img);
+            }
+            const cap = document.createElement('div');
+            cap.className = 'p-1 text-center font-mono-tech text-[9px] font-bold uppercase';
+            const dims = s.width && s.height ? `${s.width}×${s.height}` : s.type || 'photo';
+            cap.textContent = `#${s.index} · ${dims}`;
+            tile.appendChild(cap);
+            slotsEl.appendChild(tile);
+          });
+          slotsEl.classList.remove('hidden');
+        } else {
+          slotsEl.classList.add('hidden');
+        }
+
+        $('tvBpNote').textContent = bp?.render_note || '';
+        card.classList.remove('hidden');
+      }
+
+      $('tvCreateBtn').addEventListener('click', async () => {
+        hideTvError();
+        const url = $('tvLinkInput').value.trim();
+        if (!/^https?:\/\/.+/i.test(url)) {
+          showTvError('Masukkan URL yang valid (TikTok, YouTube, CapCut, atau Alight Motion).');
+          return;
+        }
+        $('tvCreateBtn').disabled = true;
+        showTvStatus('Mencari template, auto-import & memuat blueprint slot...');
+        try {
+          const json = await callTemplateViral({
+            mode: 'create',
+            url,
+            autoImport: true,
+            includeBlueprint: true,
+            maxPolls: 4,
+            pollIntervalMs: 2000,
+          });
+          tvState.lastResolveKey = json.data?.key || null;
+          tvState.lastImportId = json.data?.importId || null;
+          $('tvCheckQueueBtn').classList.toggle('hidden', !tvState.lastResolveKey);
+          $('tvCheckImportBtn').classList.toggle('hidden', !tvState.lastImportId);
+          renderTvBlueprint(json.data);
+          renderTvPresets({ post: json.data?.post, presets: json.data?.presets || (json.data?.preset ? [json.data.preset] : []) });
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal membuat template dari link.');
+        } finally {
+          $('tvCreateBtn').disabled = false;
+        }
+      });
 
       $('tvResolveBtn').addEventListener('click', async () => {
         hideTvError();
