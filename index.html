@@ -465,6 +465,15 @@
                     <div class="font-mono-tech text-[10px] text-neutral-600" data-i18n="menu_stalk_desc">Roblox, GitHub, Pinterest, FF &amp; lainnya</div>
                   </div>
                 </button>
+                <button id="menuTemplateViralBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] p-3 text-left flex items-center gap-3 sm:col-span-2">
+                  <div class="w-9 h-9 rounded-lg bg-[#00E572] border-2 border-[#0D0D0D] flex items-center justify-center shrink-0">
+                    <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-xs uppercase" data-i18n="menu_tv_title">Template Viral</div>
+                    <div class="font-mono-tech text-[10px] text-neutral-600" data-i18n="menu_tv_desc">Cari, preview &amp; resolve link template edit video</div>
+                  </div>
+                </button>
               </div>
             </div>
 
@@ -985,6 +994,74 @@
                 </div>
                 <div id="stalkStatsGrid" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
                 <div id="stalkFieldsBox" class="space-y-1.5 text-xs font-mono-tech"></div>
+              </div>
+            </div>
+
+            <!-- TEMPLATE VIRAL -->
+            <div id="templateViralPanel" class="hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
+                <button id="tvBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Kembali</span>
+                </button>
+                <div class="flex items-center gap-2">
+                  <span id="tvHealthBadge" class="font-mono-tech text-[10px] font-bold uppercase px-2 py-1 border-2 border-[#0D0D0D] rounded-lg bg-[#F4F1EA]">STATUS: —</span>
+                  <button id="tvHealthBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase">Cek</button>
+                </div>
+              </div>
+
+              <!-- Sub Tabs -->
+              <div class="grid grid-cols-2 gap-2">
+                <button id="tvTabBrowseBtn" type="button" class="brutal-btn bg-[#FFE600] py-2 font-mono-tech text-xs font-bold uppercase">Jelajahi Template</button>
+                <button id="tvTabResolveBtn" type="button" class="brutal-btn bg-white py-2 font-mono-tech text-xs font-bold uppercase">Resolve / Import Link</button>
+              </div>
+
+              <div id="tvStatusBox" class="hidden p-3 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FFE600] text-[#0D0D0D] font-mono-tech text-xs font-bold"></div>
+              <div id="tvErrorBox" class="hidden p-3 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FF4D00] text-white font-mono-tech text-xs font-bold"></div>
+
+              <!-- Tab: Browse -->
+              <div id="tvBrowseSection" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input id="tvSearchInput" type="text" maxlength="100" placeholder="Cari template (opsional)..." class="brutal-input sm:col-span-5 px-3 py-2 text-xs font-mono-tech bg-white" />
+                  <select id="tvKindSelect" class="brutal-input sm:col-span-3 px-2.5 py-2 text-xs font-mono-tech bg-white">
+                    <option value="all">Semua</option>
+                    <option value="trending">Trending</option>
+                    <option value="latest">Terbaru</option>
+                  </select>
+                  <input id="tvAppInput" type="text" maxlength="32" placeholder="App (capcut, am, ...)" class="brutal-input sm:col-span-2 px-2.5 py-2 text-xs font-mono-tech bg-white" />
+                  <button id="tvSearchBtn" type="button" class="brutal-btn sm:col-span-2 bg-[#00E572] hover:bg-[#FFE600] py-2 px-3 font-mono-tech text-xs font-bold uppercase">Cari</button>
+                </div>
+
+                <div id="tvCountBar" class="hidden font-mono-tech text-[10px] font-bold uppercase text-neutral-600"></div>
+                <div id="tvGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                <div id="tvLoadMoreWrap" class="hidden text-center pt-1">
+                  <button id="tvLoadMoreBtn" type="button" class="brutal-btn bg-[#C4B5FD] hover:bg-[#FFE600] px-4 py-2 font-mono-tech text-xs font-bold uppercase">Muat Lebih Banyak</button>
+                </div>
+              </div>
+
+              <!-- Tab: Resolve / Import -->
+              <div id="tvResolveSection" class="hidden space-y-3">
+                <div class="brutal-box-sm p-3.5 bg-white space-y-2.5">
+                  <label for="tvLinkInput" class="font-mono-tech text-[11px] font-bold uppercase block">URL Template / Post</label>
+                  <input id="tvLinkInput" type="url" maxlength="500" placeholder="https://..." class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
+                  <div class="flex flex-wrap gap-2">
+                    <button id="tvResolveBtn" type="button" class="brutal-btn bg-[#00E572] hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Resolve Link</button>
+                    <button id="tvImportBtn" type="button" class="brutal-btn bg-[#C4B5FD] hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase">Import</button>
+                    <button id="tvCheckQueueBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase hidden">Cek Antrian</button>
+                    <button id="tvCheckImportBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-2 font-mono-tech text-xs font-bold uppercase hidden">Cek Status Import</button>
+                  </div>
+                </div>
+                <pre id="tvResultPre" class="hidden p-3 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#0D0D0D] text-[#00E572] font-mono-tech text-[11px] overflow-x-auto max-h-80 whitespace-pre-wrap break-all"></pre>
+              </div>
+
+              <!-- Detail / Preview Box -->
+              <div id="tvDetailBox" class="hidden brutal-box-sm p-3.5 bg-white space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#0D0D0D]">
+                  <span id="tvDetailTitle" class="font-bold text-xs uppercase truncate">Detail Template</span>
+                  <button id="tvDetailCloseBtn" type="button" class="brutal-btn bg-[#FF4D00] text-white px-2 py-1 font-mono-tech text-[10px] font-bold uppercase">Tutup</button>
+                </div>
+                <div id="tvDetailMedia" class="hidden"></div>
+                <pre id="tvDetailJson" class="p-2.5 border-2 border-[#0D0D0D] rounded-lg bg-[#0D0D0D] text-[#00E572] font-mono-tech text-[10px] overflow-x-auto max-h-60 whitespace-pre-wrap break-all"></pre>
               </div>
             </div>
           </div>
@@ -1842,6 +1919,7 @@
         $('iqcPanel').classList.toggle('hidden', mode !== 'iqc');
         $('dokterPanel').classList.toggle('hidden', mode !== 'dokter');
         $('stalkPanel').classList.toggle('hidden', mode !== 'stalk');
+        $('templateViralPanel').classList.toggle('hidden', mode !== 'templateviral');
 
         if (mode === 'faceswap') {
           $('consoleActiveLabel').textContent = 'MODE: FACE SWAP AI';
@@ -1859,7 +1937,12 @@
           initDokterPanel();
         } else if (mode === 'stalk') {
           $('consoleActiveLabel').textContent = 'MODE: PROFILE STALK';
-          $('detectedPlatformTag').textContent = 'UTILITY: STALK';} else {
+          $('detectedPlatformTag').textContent = 'UTILITY: STALK';
+        } else if (mode === 'templateviral') {
+          $('consoleActiveLabel').textContent = 'MODE: TEMPLATE VIRAL';
+          $('detectedPlatformTag').textContent = 'UTILITY: TEMPLATE';
+          initTemplateViralPanel();
+        } else {
           $('consoleActiveLabel').textContent = 'MODE: MEDIA DOWNLOADER';
           updatePlatformHighlight($('urlInput').value.trim());
         }
@@ -1883,6 +1966,293 @@
       $('dokterBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
       $('menuStalkBtn').addEventListener('click', () => switchConsoleMode('stalk'));
       $('stalkBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('menuTemplateViralBtn').addEventListener('click', () => switchConsoleMode('templateviral'));
+      $('tvBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+
+      // ============================================================
+      // TEMPLATE VIRAL (Browse, Preview, Job, Resolve & Import)
+      // ============================================================
+      const tvState = {
+        initialized: false,
+        nextCursor: null,
+        lastResolveKey: null,
+        lastImportId: null,
+      };
+
+      function showTvStatus(msg) {
+        const el = $('tvStatusBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+      function hideTvStatus() {
+        $('tvStatusBox').classList.add('hidden');
+      }
+      function showTvError(msg) {
+        const el = $('tvErrorBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+      function hideTvError() {
+        $('tvErrorBox').classList.add('hidden');
+      }
+
+      async function callTemplateViral(payload) {
+        const res = await fetch('/api/templateviral', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) {
+          throw new Error(json.error || `Gagal (HTTP ${res.status})`);
+        }
+        return json;
+      }
+
+      function switchTvTab(tab) {
+        const isBrowse = tab === 'browse';
+        $('tvBrowseSection').classList.toggle('hidden', !isBrowse);
+        $('tvResolveSection').classList.toggle('hidden', isBrowse);
+        $('tvTabBrowseBtn').classList.toggle('bg-[#FFE600]', isBrowse);
+        $('tvTabBrowseBtn').classList.toggle('bg-white', !isBrowse);
+        $('tvTabResolveBtn').classList.toggle('bg-[#FFE600]', !isBrowse);
+        $('tvTabResolveBtn').classList.toggle('bg-white', isBrowse);
+        hideTvError();
+        hideTvStatus();
+      }
+
+      function initTemplateViralPanel() {
+        if (tvState.initialized) return;
+        tvState.initialized = true;
+        loadTvTemplates(false);
+      }
+
+      async function checkTvHealth() {
+        const badge = $('tvHealthBadge');
+        badge.textContent = 'STATUS: ...';
+        try {
+          const json = await callTemplateViral({ mode: 'healthz' });
+          const ok = json.data?.ok !== false;
+          badge.textContent = ok ? 'STATUS: ONLINE' : 'STATUS: DEGRADED';
+          badge.className = `font-mono-tech text-[10px] font-bold uppercase px-2 py-1 border-2 border-[#0D0D0D] rounded-lg ${ok ? 'bg-[#00E572]' : 'bg-[#FFE600]'}`;
+        } catch {
+          badge.textContent = 'STATUS: ERROR';
+          badge.className = 'font-mono-tech text-[10px] font-bold uppercase px-2 py-1 border-2 border-[#0D0D0D] rounded-lg bg-[#FF4D00] text-white';
+        }
+      }
+
+      function renderTvCard(item) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'brutal-btn bg-white hover:bg-[#FFE600] p-2 text-left flex flex-col gap-1.5 overflow-hidden';
+
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'w-full aspect-[9/14] bg-[#0D0D0D] border-2 border-[#0D0D0D] rounded-lg overflow-hidden relative flex items-center justify-center';
+        if (item.coverUrl) {
+          const img = document.createElement('img');
+          img.src = item.coverUrl;
+          img.alt = String(item.title || item.id || 'Template');
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover';
+          mediaWrap.appendChild(img);
+        } else {
+          const ph = document.createElement('span');
+          ph.className = 'font-mono-tech text-[10px] text-neutral-400';
+          ph.textContent = 'NO COVER';
+          mediaWrap.appendChild(ph);
+        }
+
+        const title = document.createElement('div');
+        title.className = 'font-bold text-[11px] leading-tight line-clamp-2 w-full';
+        title.textContent = String(item.title || item.name || `Template ${item.id || ''}`);
+
+        const meta = document.createElement('div');
+        meta.className = 'font-mono-tech text-[9px] text-neutral-600 uppercase truncate w-full';
+        meta.textContent = [item.app, item.kind, item.id ? `#${item.id}` : ''].filter(Boolean).join(' · ') || 'TEMPLATE';
+
+        card.appendChild(mediaWrap);
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.addEventListener('click', () => openTvDetail(item));
+        return card;
+      }
+
+      async function openTvDetail(item) {
+        hideTvError();
+        const box = $('tvDetailBox');
+        const media = $('tvDetailMedia');
+        const jsonEl = $('tvDetailJson');
+        $('tvDetailTitle').textContent = String(item.title || item.name || `Template ${item.id || ''}`);
+        media.replaceChildren();
+        if (item.previewUrl) {
+          const vid = document.createElement('video');
+          vid.src = item.previewUrl;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.className = 'w-full max-h-72 bg-black border-2 border-[#0D0D0D] rounded-lg';
+          media.appendChild(vid);
+          media.classList.remove('hidden');
+        } else if (item.coverUrl) {
+          const img = document.createElement('img');
+          img.src = item.coverUrl;
+          img.alt = String(item.title || 'Cover');
+          img.className = 'max-h-72 mx-auto border-2 border-[#0D0D0D] rounded-lg';
+          media.appendChild(img);
+          media.classList.remove('hidden');
+        } else {
+          media.classList.add('hidden');
+        }
+
+        jsonEl.textContent = 'Memuat detail job template...';
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (!item.id) {
+          jsonEl.textContent = JSON.stringify(item, null, 2);
+          return;
+        }
+        try {
+          const res = await callTemplateViral({ mode: 'job', id: String(item.id) });
+          jsonEl.textContent = JSON.stringify(res.data, null, 2);
+        } catch (err) {
+          jsonEl.textContent = `Gagal mengambil job: ${err.message}`;
+        }
+      }
+
+      async function loadTvTemplates(append = false) {
+        hideTvError();
+        showTvStatus(append ? 'Memuat halaman berikutnya...' : 'Memuat daftar template...');
+        if (!append) {
+          $('tvGrid').replaceChildren();
+          tvState.nextCursor = null;
+        }
+
+        const payload = {
+          mode: 'templates',
+          kind: $('tvKindSelect').value || 'all',
+          limit: 12,
+          seed: '8',
+          q: $('tvSearchInput').value.trim() || undefined,
+          app: $('tvAppInput').value.trim() || undefined,
+          cursor: append ? tvState.nextCursor : undefined,
+        };
+
+        try {
+          const json = await callTemplateViral(payload);
+          const data = json.data || {};
+          const items = Array.isArray(data.items) ? data.items : [];
+          const grid = $('tvGrid');
+
+          if (!append && items.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'col-span-2 sm:col-span-3 p-4 text-center font-mono-tech text-xs text-neutral-600 border-2 border-dashed border-[#0D0D0D] rounded-xl';
+            empty.textContent = 'Tidak ada template ditemukan.';
+            grid.appendChild(empty);
+          } else {
+            items.forEach((it) => grid.appendChild(renderTvCard(it)));
+          }
+
+          if (data.counts) {
+            $('tvCountBar').textContent = `Total: ${JSON.stringify(data.counts)}`;
+            $('tvCountBar').classList.remove('hidden');
+          } else {
+            $('tvCountBar').classList.add('hidden');
+          }
+
+          tvState.nextCursor = data.next ?? null;
+          $('tvLoadMoreWrap').classList.toggle('hidden', tvState.nextCursor === null || tvState.nextCursor === undefined || tvState.nextCursor === '');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal memuat template.');
+        }
+      }
+
+      $('tvTabBrowseBtn').addEventListener('click', () => switchTvTab('browse'));
+      $('tvTabResolveBtn').addEventListener('click', () => switchTvTab('resolve'));
+      $('tvHealthBtn').addEventListener('click', checkTvHealth);
+      $('tvSearchBtn').addEventListener('click', () => loadTvTemplates(false));
+      $('tvSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') loadTvTemplates(false);
+      });
+      $('tvKindSelect').addEventListener('change', () => loadTvTemplates(false));
+      $('tvLoadMoreBtn').addEventListener('click', () => loadTvTemplates(true));
+      $('tvDetailCloseBtn').addEventListener('click', () => {
+        $('tvDetailBox').classList.add('hidden');
+        $('tvDetailMedia').replaceChildren();
+      });
+
+      $('tvResolveBtn').addEventListener('click', async () => {
+        hideTvError();
+        const url = $('tvLinkInput').value.trim();
+        if (!/^https?:\/\/.+/i.test(url)) {
+          showTvError('Masukkan URL yang valid (http/https).');
+          return;
+        }
+        showTvStatus('Meresolve link template...');
+        try {
+          const json = await callTemplateViral({ mode: 'resolve', url });
+          tvState.lastResolveKey = json.data?.key || null;
+          $('tvCheckQueueBtn').classList.toggle('hidden', !tvState.lastResolveKey);
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal meresolve link.');
+        }
+      });
+
+      $('tvCheckQueueBtn').addEventListener('click', async () => {
+        if (!tvState.lastResolveKey) return;
+        hideTvError();
+        showTvStatus('Mengecek antrian resolve...');
+        try {
+          const json = await callTemplateViral({ mode: 'resolve_queue', key: tvState.lastResolveKey });
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal mengecek antrian.');
+        }
+      });
+
+      $('tvImportBtn').addEventListener('click', async () => {
+        hideTvError();
+        const url = $('tvLinkInput').value.trim();
+        if (!/^https?:\/\/.+/i.test(url)) {
+          showTvError('Masukkan URL yang valid (http/https).');
+          return;
+        }
+        showTvStatus('Mengirim import template...');
+        try {
+          const json = await callTemplateViral({ mode: 'import', url });
+          tvState.lastImportId = json.data?.id || json.data?.import_id || null;
+          $('tvCheckImportBtn').classList.toggle('hidden', !tvState.lastImportId);
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal mengimport template.');
+        }
+      });
+
+      $('tvCheckImportBtn').addEventListener('click', async () => {
+        if (!tvState.lastImportId) return;
+        hideTvError();
+        showTvStatus('Mengecek status import...');
+        try {
+          const json = await callTemplateViral({ mode: 'import_status', id: String(tvState.lastImportId) });
+          $('tvResultPre').textContent = JSON.stringify(json.data, null, 2);
+          $('tvResultPre').classList.remove('hidden');
+          hideTvStatus();
+        } catch (err) {
+          hideTvStatus();
+          showTvError(err.message || 'Gagal mengecek status import.');
+        }
+      });
 
       // ============================================================
       // PROFILE STALK (Roblox, GitHub, Pinterest, FF + Optional Keys)
@@ -2891,6 +3261,8 @@
           dokter_photo_hint: 'Klik foto untuk lihat penuh',
           menu_stalk_title: 'Profile Stalk',
           menu_stalk_desc: 'Roblox, GitHub, Pinterest, FF & lainnya',
+          menu_tv_title: 'Template Viral',
+          menu_tv_desc: 'Cari, preview & resolve link template edit video',
           stalk_platform: 'Platform',
           stalk_query: 'Username / UID',
           stalk_query_ph: 'Contoh: Linkmon99',
@@ -2938,6 +3310,8 @@
           dokter_photo_hint: 'Click photo to view full size',
           menu_stalk_title: 'Profile Stalk',
           menu_stalk_desc: 'Roblox, GitHub, Pinterest, FF & more',
+          menu_tv_title: 'Template Viral',
+          menu_tv_desc: 'Browse, preview & resolve viral video templates',
           stalk_platform: 'Platform',
           stalk_query: 'Username / UID',
           stalk_query_ph: 'Example: Linkmon99',
