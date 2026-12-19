@@ -2328,20 +2328,47 @@
         const slots = Array.isArray(bp?.slots) ? bp.slots : [];
         if (slots.length) {
           slots.forEach((s) => {
-            const tile = document.createElement('div');
-            tile.className = 'border-2 border-[#0D0D0D] rounded-lg overflow-hidden bg-[#F4F1EA] flex flex-col';
+            const tile = document.createElement('label');
+            tile.className = 'border-2 border-[#0D0D0D] rounded-lg overflow-hidden bg-[#F4F1EA] flex flex-col cursor-pointer hover:bg-[#FFE600] transition-colors';
+            tile.title = `Klik untuk pilih foto Slot #${s.index}`;
+
+            const imgWrap = document.createElement('div');
+            imgWrap.className = 'w-full aspect-square bg-[#0D0D0D]/10 flex items-center justify-center overflow-hidden relative';
+
+            const img = document.createElement('img');
+            img.alt = `Slot ${s.index}`;
+            img.loading = 'lazy';
+            img.className = 'w-full h-full object-cover';
             if (s.placeholderUrl) {
-              const img = document.createElement('img');
               img.src = s.placeholderUrl;
-              img.alt = `Slot ${s.index}`;
-              img.loading = 'lazy';
-              img.className = 'w-full aspect-square object-cover';
-              tile.appendChild(img);
+              img.addEventListener('error', () => {
+                img.classList.add('hidden');
+              });
+            } else {
+              img.classList.add('hidden');
             }
+            imgWrap.appendChild(img);
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/jpeg,image/png,image/webp';
+            fileInput.className = 'hidden';
+            fileInput.addEventListener('change', (ev) => {
+              const file = ev.target.files?.[0];
+              if (!file) return;
+              const objUrl = URL.createObjectURL(file);
+              img.src = objUrl;
+              img.classList.remove('hidden');
+              cap.textContent = `#${s.index} · TERPILIH`;
+            });
+
             const cap = document.createElement('div');
-            cap.className = 'p-1 text-center font-mono-tech text-[9px] font-bold uppercase';
+            cap.className = 'p-1 text-center font-mono-tech text-[9px] font-bold uppercase border-t-2 border-[#0D0D0D]';
             const dims = s.width && s.height ? `${s.width}×${s.height}` : s.type || 'photo';
-            cap.textContent = `#${s.index} · ${dims}`;
+            cap.textContent = `#${s.index} · ${dims} (Ganti)`;
+
+            tile.appendChild(imgWrap);
+            tile.appendChild(fileInput);
             tile.appendChild(cap);
             slotsEl.appendChild(tile);
           });
