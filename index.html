@@ -2285,9 +2285,20 @@
         if (previewUrl) {
           const vid = document.createElement('video');
           vid.src = previewUrl;
+          if (coverUrl) vid.poster = coverUrl;
           vid.controls = true;
           vid.playsInline = true;
+          vid.preload = 'metadata';
           vid.className = 'w-full max-h-72 bg-black border-2 border-[#0D0D0D] rounded-lg';
+          vid.addEventListener('error', () => {
+            if (!coverUrl) return;
+            media.replaceChildren();
+            const img = document.createElement('img');
+            img.src = coverUrl;
+            img.alt = String(title);
+            img.className = 'max-h-72 mx-auto border-2 border-[#0D0D0D] rounded-lg';
+            media.appendChild(img);
+          });
           media.appendChild(vid);
           media.classList.remove('hidden');
         } else if (coverUrl) {
@@ -2308,6 +2319,9 @@
           counts.slots !== undefined ? `Slot: ${counts.slots}` : '',
           counts.texts !== undefined ? `Teks: ${counts.texts}` : '',
           counts.media !== undefined ? `Media: ${counts.media}` : '',
+          counts.audio !== undefined ? `Audio: ${counts.audio}` : '',
+          counts.shaders !== undefined ? `Shader: ${counts.shaders}` : '',
+          counts.layers !== undefined ? `Layer: ${counts.layers}` : '',
         ].filter(Boolean).join(' · ') || 'Detail template dimuat.';
 
         slotsEl.replaceChildren();
