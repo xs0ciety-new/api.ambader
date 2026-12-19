@@ -1,14 +1,42 @@
 const crypto = require('crypto');
 
 const ALLOWED_MODES = new Set([
+  'create',
   'templates',
   'job',
+  'blueprint',
   'resolve_queue',
   'import_status',
   'healthz',
   'resolve',
   'import',
 ]);
+
+function prefixProxyUrl(val, backendUrl) {
+  return typeof val === 'string' && val.startsWith('/') ? `${backendUrl}${val}` : val;
+}
+
+function rewriteItemUrls(item, backendUrl) {
+  if (!item || typeof item !== 'object') return item;
+  const copy = { ...item };
+  for (const k of ['coverUrl', 'previewUrl', 'previewAv1Url']) {
+    if (k in copy) copy[k] = prefixProxyUrl(copy[k], backendUrl);
+  }
+  return copy;
+}
+
+function rewriteBlueprintUrls(bp, backendUrl) {
+  if (!bp || typeof bp !== 'object') return bp;
+  const copy = { ...bp };
+  copy.coverUrl = prefixProxyUrl(copy.coverUrl, backendUrl);
+  copy.previewUrl = prefixProxyUrl(copy.previewUrl, backendUrl);
+  if (Array.isArray(copy.slots)) {
+    copy.slots = copy.slots.map((s) =>
+      s && typeof s === 'object' ? { ...s, placeholderUrl: prefixProxyUrl(s.placeholderUrl, backendUrl) } : s
+    );
+  }
+  return copy;
+}
 
 /**
  * Vercel Serverless Proxy — /api/templateviral
@@ -43,7 +71,7 @@ module.exports = async function handler(req, res) {
     body = {};
   }
 
-  const mode = typeof body.mode === 'string' ? body.mode.trim().toLowerCase() : 'templates';
+  const mode = typeof body.mode === 'string' ? body.mode.trim().toLowerCase() : 'create';
   if (!ALLOWED_MODES.has(mode)) {
     return res.status(400).json({
       success: false,
@@ -66,10 +94,13 @@ module.exports = async function handler(req, res) {
     edit: body.edit === true || body.edit === '1',
     url: typeof body.url === 'string' ? body.url.trim().slice(0, 600) : undefined,
     key: typeof body.key === 'string' ? body.key.trim().slice(0, 120) : undefined,
+    autoImport: body.autoImport === undefined ? undefined : Boolean(body.autoImport),
+    includeBlueprint: body.includeBlueprint === undefined ? undefined : Boolean(body.includeBlueprint),
+    maxPolls: body.maxPolls !== undefined ? Number(body.maxPolls) : undefined,
+    pollIntervalMs: body.pollIntervalMs !== undefined ? Number(body.pollIntervalMs) : undefined,
     source_post: body.source_post && typeof body.source_post === 'object' ? body.source_post : undefined,
   };
 
-  // Forward optional user-supplied cookie header without exposing server env
   const headerCookie = req.headers?.['x-tv-cookie'];
   if (typeof headerCookie === 'string' && headerCookie.trim()) {
     payloadBody.cookie = headerCookie.trim().slice(0, 2048);
@@ -97,7 +128,7 @@ module.exports = async function handler(req, res) {
         'X-Amba-Signature': sig,
       },
       body: bodyStr,
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(40000),
     });
 
     const rawText = await upstreamRes.text();
@@ -111,18 +142,16 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Rewrite relative proxy paths to absolute backendUrl
-    if (json?.success && Array.isArray(json?.data?.items)) {
-      json.data.items = json.data.items.map((item) => {
-        if (!item || typeof item !== 'object') return item;
-        const copy = { ...item };
-        for (const k of ['coverUrl', 'previewUrl', 'previewAv1Url']) {
-          if (typeof copy[k] === 'string' && copy[k].startsWith('/')) {
-            copy[k] = `${backendUrl}${copy[k]}`;
-          }
-        }
-        return copy;
-      });
+    if (json?.success && json.data) {
+      if (Array.isArray(json.data.items)) {
+        json.data.items = json.data.items.map((item) => rewriteItemUrls(item, backendUrl));
+      }
+      if (json.data.template) {
+        json.data.template = rewriteItemUrls(json.data.template, backendUrl);
+      }
+      if (json.data.blueprint) {
+        json.data.blueprint = rewriteBlueprintUrls(json.data.blueprint, backendUrl);
+      }
     }
 
     return res.status(upstreamRes.status || 200).json(json);
