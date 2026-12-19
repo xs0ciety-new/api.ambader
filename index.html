@@ -997,74 +997,136 @@
               </div>
             </div>
 
-            <!-- SONG POSTER MAKER PANEL (9:16 1080x1920 HTML5 Canvas) -->
+            <!-- SONG POSTER STUDIO (Auvalys-style 9:16 Glass Card Editor) -->
             <div id="posterPanel" class="hidden space-y-4">
-              <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
+              <!-- Top Action Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#0D0D0D]">
                 <button id="posterBackBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
                   <span data-i18n="btn_back">Kembali</span>
                 </button>
-                <span class="font-mono-tech text-[11px] font-bold uppercase bg-[#FFE600] border-2 border-[#0D0D0D] rounded-lg px-2.5 py-1">SONG POSTER // 9:16</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="posterShuffleBtn" type="button" class="brutal-btn bg-white hover:bg-[#FFE600] px-2.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase flex items-center gap-1">
+                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                    <span>Acak</span>
+                  </button>
+                  <button id="posterAddCardBtn" type="button" class="brutal-btn bg-[#C4B5FD] hover:bg-[#FFE600] px-2.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase flex items-center gap-1">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Kartu</span>
+                  </button>
+                  <button id="posterDownloadBtn" type="button" class="brutal-btn bg-[#00E572] hover:bg-[#FFE600] px-3 py-1.5 font-mono-tech text-[10px] font-bold uppercase flex items-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="poster_download_btn">Simpan</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="brutal-box-sm p-4 bg-[#F4F1EA] space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- 9:16 Live Interactive Canvas -->
+              <div class="flex flex-col items-center gap-2">
+                <div class="relative w-full max-w-[310px] border-[3px] border-[#0D0D0D] rounded-2xl shadow-[6px_6px_0px_#0D0D0D] overflow-hidden bg-[#0b131d]">
+                  <canvas id="posterCanvas" width="1080" height="1920" class="w-full h-auto block cursor-grab active:cursor-grabbing touch-none select-none"></canvas>
+                </div>
+                <div class="font-mono-tech text-[10px] text-neutral-600 text-center">
+                  Ketuk kartu untuk edit • Geser kartu langsung di canvas (9:16 Story)
+                </div>
+              </div>
+
+              <div id="posterErrorBox" class="hidden p-3 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FF4D00] text-white font-mono-tech text-xs font-bold"></div>
+
+              <!-- Gaya Siap (Themes) -->
+              <div class="brutal-box-sm p-3.5 bg-[#F4F1EA] space-y-2.5">
+                <div class="font-mono-tech text-[10px] font-bold uppercase text-neutral-700">Gaya Siap (Tema Latar)</div>
+                <div id="posterThemeGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                  <button type="button" data-ptheme="konser" class="poster-theme-btn brutal-btn bg-[#1f130c] text-[#ffd166] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Konser</button>
+                  <button type="button" data-ptheme="hujan" class="poster-theme-btn brutal-btn bg-[#0c1d2c] text-[#93c5fd] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Hujan</button>
+                  <button type="button" data-ptheme="midnight" class="poster-theme-btn brutal-btn bg-[#1c1440] text-[#c4b5fd] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Midnight</button>
+                  <button type="button" data-ptheme="sunset" class="poster-theme-btn brutal-btn bg-[#6b1a3d] text-[#ffd166] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Senja</button>
+                  <button type="button" data-ptheme="mint" class="poster-theme-btn brutal-btn bg-[#0e4d45] text-[#6ee7b7] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Mint</button>
+                  <button type="button" data-ptheme="mono" class="poster-theme-btn brutal-btn bg-[#171717] text-white py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Mono</button>
+                </div>
+
+                <div class="font-mono-tech text-[10px] font-bold uppercase text-neutral-700 pt-1">Susunan (Layout)</div>
+                <div id="posterLayoutGrid" class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-playout="lingkar" class="poster-layout-btn brutal-btn bg-[#FFE600] py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Lingkar</button>
+                  <button type="button" data-playout="tumpuk" class="poster-layout-btn brutal-btn bg-white py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Tumpuk</button>
+                  <button type="button" data-playout="galeri" class="poster-layout-btn brutal-btn bg-white py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Galeri</button>
+                  <button type="button" data-playout="tunggal" class="poster-layout-btn brutal-btn bg-white py-2 px-1 text-[10px] font-mono-tech font-bold uppercase">Tunggal</button>
+                </div>
+              </div>
+
+              <!-- Selected Card Editor -->
+              <div id="posterCardEditor" class="brutal-box-sm p-3.5 bg-white space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#0D0D0D]">
+                  <span id="posterSelectedLabel" class="font-mono-tech text-[11px] font-bold uppercase">Kartu #1</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button id="posterBringFrontBtn" type="button" class="brutal-btn bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-mono-tech text-[10px] font-bold uppercase">Ke depan</button>
+                    <button id="posterStraightenBtn" type="button" class="brutal-btn bg-[#F4F1EA] hover:bg-[#FFE600] px-2 py-1 font-mono-tech text-[10px] font-bold uppercase">Luruskan</button>
+                    <button id="posterDeleteCardBtn" type="button" class="brutal-btn bg-[#FF4D00] text-white px-2 py-1 font-mono-tech text-[10px] font-bold uppercase">Hapus</button>
+                  </div>
+                </div>
+
+                <!-- Song Info & Cover -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label for="posterTitleInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_title_lbl">Judul Lagu</label>
-                    <input id="posterTitleInput" type="text" maxlength="80" placeholder="Contoh: Sampai Jadi Debu" data-i18n-placeholder="poster_title_ph" class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
+                    <input id="posterTitleInput" type="text" maxlength="60" placeholder="Contoh: Virus" class="brutal-input w-full px-2.5 py-1.5 text-xs font-mono-tech bg-white" />
                   </div>
                   <div>
                     <label for="posterArtistInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_artist_lbl">Nama Artis</label>
-                    <input id="posterArtistInput" type="text" maxlength="60" placeholder="Contoh: Banda Neira" data-i18n-placeholder="poster_artist_ph" class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
+                    <input id="posterArtistInput" type="text" maxlength="50" placeholder="Contoh: Slank" class="brutal-input w-full px-2.5 py-1.5 text-xs font-mono-tech bg-white" />
                   </div>
                 </div>
 
-                <div>
-                  <label for="posterLyricInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_lyric_lbl">Potongan Lirik (Opsional)</label>
-                  <textarea id="posterLyricInput" rows="2" maxlength="160" placeholder="Tulis 1–2 baris lirik favorit..." data-i18n-placeholder="poster_lyric_ph" class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white resize-none"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label for="posterThemeSelect" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_theme_lbl">Tema Warna</label>
-                    <select id="posterThemeSelect" class="brutal-input w-full px-2.5 py-2 text-xs font-mono-tech bg-white">
-                      <option value="midnight">Midnight</option>
-                      <option value="sunset">Sunset</option>
-                      <option value="mint">Mint</option>
-                      <option value="mono">Mono</option>
-                    </select>
+                    <label for="posterCoverFile" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_cover_file">Upload Cover</label>
+                    <input id="posterCoverFile" type="file" accept="image/jpeg,image/png,image/webp" class="brutal-input w-full px-2 py-1 text-[10px] font-mono-tech bg-white file:mr-2 file:border-0 file:bg-[#FFE600] file:px-2 file:py-0.5 file:text-[10px] file:font-bold file:uppercase" />
                   </div>
-                  <div>
-                    <label for="posterWatermarkInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_wm_lbl">Watermark</label>
-                    <input id="posterWatermarkInput" type="text" maxlength="48" value="AmbaDer • ambader.web.id" class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
+                  <div class="flex items-end gap-1.5">
+                    <div class="flex-1 min-w-0">
+                      <label for="posterCoverUrlInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_cover_url">URL Cover (HTTPS)</label>
+                      <input id="posterCoverUrlInput" type="url" maxlength="400" placeholder="https://.../cover.jpg" class="brutal-input w-full px-2.5 py-1.5 text-[11px] font-mono-tech bg-white" />
+                    </div>
+                    <button id="posterLoadCoverBtn" type="button" class="brutal-btn bg-[#FFE600] px-2.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase shrink-0">Muat</button>
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Sliders (exact controls from video) -->
+                <div class="space-y-2 pt-1">
                   <div>
-                    <label for="posterCoverFile" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_cover_file">Upload Cover (Opsional)</label>
-                    <input id="posterCoverFile" type="file" accept="image/jpeg,image/png,image/webp" class="brutal-input w-full px-2.5 py-1.5 text-[11px] font-mono-tech bg-white file:mr-2 file:border-0 file:bg-[#FFE600] file:px-2 file:py-1 file:text-[10px] file:font-bold file:uppercase" />
+                    <div class="flex justify-between font-mono-tech text-[10px] font-bold uppercase">
+                      <span>Lebar</span>
+                      <span id="posterWidthVal">396 px</span>
+                    </div>
+                    <input id="posterWidthRange" type="range" min="240" max="760" value="396" class="w-full accent-[#0D0D0D]" />
                   </div>
                   <div>
-                    <label for="posterCoverUrlInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_cover_url">Atau URL Cover (HTTPS)</label>
-                    <input id="posterCoverUrlInput" type="url" maxlength="400" placeholder="https://.../cover.jpg" class="brutal-input w-full px-3 py-2 text-xs font-mono-tech bg-white" />
+                    <div class="flex justify-between font-mono-tech text-[10px] font-bold uppercase">
+                      <span>Putar</span>
+                      <span id="posterRotateVal">-3°</span>
+                    </div>
+                    <input id="posterRotateRange" type="range" min="-35" max="35" value="-3" class="w-full accent-[#0D0D0D]" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-mono-tech text-[10px] font-bold uppercase">
+                      <span>Miring kiri-kanan</span>
+                      <span id="posterTiltXVal">-18°</span>
+                    </div>
+                    <input id="posterTiltXRange" type="range" min="-35" max="35" value="-18" class="w-full accent-[#0D0D0D]" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-mono-tech text-[10px] font-bold uppercase">
+                      <span>Miring atas-bawah</span>
+                      <span id="posterTiltYVal">0°</span>
+                    </div>
+                    <input id="posterTiltYRange" type="range" min="-25" max="25" value="0" class="w-full accent-[#0D0D0D]" />
                   </div>
                 </div>
 
-                <button id="posterGenerateBtn" type="button" class="brutal-btn w-full bg-[#FFE600] hover:bg-[#FF4D00] hover:text-white py-3 px-5 font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>
-                  <span data-i18n="poster_generate_btn">BUAT POSTER 9:16</span>
-                </button>
-              </div>
-
-              <div id="posterErrorBox" class="hidden p-3.5 border-[2.5px] border-[#0D0D0D] rounded-xl bg-[#FF4D00] text-white font-mono-tech text-xs font-bold"></div>
-
-              <div id="posterPreviewBox" class="hidden brutal-box-sm p-4 bg-white space-y-3 flex flex-col items-center">
-                <canvas id="posterCanvas" width="1080" height="1920" class="w-full max-w-[280px] h-auto border-[3px] border-[#0D0D0D] rounded-2xl shadow-[5px_5px_0px_#0D0D0D] bg-[#0f0c29]"></canvas>
-                <button id="posterDownloadBtn" type="button" class="brutal-btn w-full bg-[#00E572] py-3 px-5 font-bold text-xs sm:text-sm uppercase flex items-center justify-center gap-2">
-                  <i data-lucide="download" class="w-4 h-4"></i>
-                  <span data-i18n="poster_download_btn">UNDUH POSTER PNG</span>
-                </button>
+                <div class="pt-2 border-t-2 border-dashed border-[#0D0D0D]">
+                  <label for="posterWatermarkInput" class="font-mono-tech text-[10px] font-bold uppercase block mb-1" data-i18n="poster_wm_lbl">Watermark / Logo Bawah</label>
+                  <input id="posterWatermarkInput" type="text" maxlength="40" value="AmbaDer" class="brutal-input w-full px-2.5 py-1.5 text-xs font-mono-tech bg-white" />
+                </div>
               </div>
             </div>
 
@@ -1973,90 +2035,402 @@
       $('posterBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
 
       // ============================================================
-      // SONG POSTER MAKER (Client-Side 1080x1920 Canvas, Zero node-canvas)
+      // SONG POSTER STUDIO (Auvalys-style Interactive 3D Glass Cards)
       // ============================================================
+      const POSTER_W = 1080;
+      const POSTER_H = 1920;
+
       const POSTER_THEMES = {
-        midnight: {
-          bg: ['#0f0c29', '#302b63', '#24243e'],
-          text: '#ffffff',
-          accent: '#8e7cff',
-          lyric: 'rgba(255,255,255,0.9)',
-          wm: 'rgba(255,255,255,0.55)',
-          placeholderBg: 'rgba(255,255,255,0.12)',
-        },
-        sunset: {
-          bg: ['#ff512f', '#dd2476'],
-          text: '#ffffff',
-          accent: '#ffd166',
-          lyric: 'rgba(255,255,255,0.92)',
-          wm: 'rgba(255,255,255,0.6)',
-          placeholderBg: 'rgba(255,255,255,0.14)',
-        },
-        mint: {
-          bg: ['#11998e', '#38ef7d'],
-          text: '#0b1f1c',
-          accent: '#073b3a',
-          lyric: 'rgba(11,31,28,0.88)',
-          wm: 'rgba(11,31,28,0.55)',
-          placeholderBg: 'rgba(7,59,58,0.12)',
-        },
-        mono: {
-          bg: ['#1a1a1a', '#1a1a1a'],
-          text: '#ffffff',
-          accent: '#d4d4d4',
-          lyric: 'rgba(255,255,255,0.9)',
-          wm: 'rgba(255,255,255,0.55)',
-          placeholderBg: 'rgba(255,255,255,0.1)',
-        },
+        konser: { bg: ['#0e0d12', '#170f0b', '#0a090c'], glow1: 'rgba(66,135,245,0.28)', glow2: 'rgba(235,107,38,0.34)', glass: 'rgba(255,255,255,0.09)', stroke: 'rgba(255,255,255,0.42)', text: '#ffffff', sub: 'rgba(255,255,255,0.72)' },
+        hujan: { bg: ['#08101a', '#0f2538', '#091119'], glow1: 'rgba(56,189,248,0.28)', glow2: 'rgba(129,140,248,0.24)', glass: 'rgba(255,255,255,0.09)', stroke: 'rgba(224,242,254,0.45)', text: '#f8fafc', sub: 'rgba(226,232,240,0.72)' },
+        midnight: { bg: ['#0f0c29', '#302b63', '#16132b'], glow1: 'rgba(167,139,250,0.32)', glow2: 'rgba(99,102,241,0.25)', glass: 'rgba(255,255,255,0.1)', stroke: 'rgba(233,213,255,0.48)', text: '#ffffff', sub: 'rgba(243,232,255,0.75)' },
+        sunset: { bg: ['#1c0912', '#4a122e', '#1a0b12'], glow1: 'rgba(255,81,47,0.38)', glow2: 'rgba(221,36,118,0.34)', glass: 'rgba(255,255,255,0.1)', stroke: 'rgba(255,220,180,0.48)', text: '#ffffff', sub: 'rgba(255,237,213,0.78)' },
+        mint: { bg: ['#06211e', '#0d4039', '#051a18'], glow1: 'rgba(56,239,125,0.26)', glow2: 'rgba(17,153,142,0.28)', glass: 'rgba(255,255,255,0.1)', stroke: 'rgba(167,243,208,0.48)', text: '#ecfdf5', sub: 'rgba(209,250,229,0.75)' },
+        mono: { bg: ['#0b0b0c', '#18181b', '#0a0a0b'], glow1: 'rgba(255,255,255,0.14)', glow2: 'rgba(161,161,170,0.14)', glass: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.38)', text: '#fafafa', sub: 'rgba(212,212,216,0.72)' },
       };
 
-      let posterUploadedDataUrl = null;
+      const posterState = {
+        theme: 'konser',
+        layout: 'lingkar',
+        watermark: 'AmbaDer',
+        selectedId: 'c1',
+        nextId: 3,
+        dragging: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        cards: [
+          { id: 'c1', title: 'Virus', artist: 'Slank', x: 310, y: 920, width: 396, rotate: -3, tiltX: -18, tiltY: 0, img: null, progress: 0.42 },
+          { id: 'c2', title: 'Tafsir Mistik', artist: 'The Panturas', x: 770, y: 920, width: 396, rotate: 3, tiltX: 18, tiltY: 0, img: null, progress: 0.65 },
+        ],
+      };
 
-      function wrapPosterText(ctx, text, maxWidth) {
-        const words = String(text || '').split(/\s+/).filter(Boolean);
-        const lines = [];
-        let current = '';
-        for (const word of words) {
-          const test = current ? `${current} ${word}` : word;
-          if (ctx.measureText(test).width > maxWidth && current) {
-            lines.push(current);
-            current = word;
-          } else {
-            current = test;
-          }
-        }
-        if (current) lines.push(current);
-        return lines;
+      function getSelectedCard() {
+        return posterState.cards.find((c) => c.id === posterState.selectedId) || posterState.cards[0] || null;
       }
 
-      function drawPosterRoundedImage(ctx, image, x, y, w, h, radius) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.arcTo(x + w, y, x + w, y + h, radius);
-        ctx.arcTo(x + w, y + h, x, y + h, radius);
-        ctx.arcTo(x, y + h, x, y, radius);
-        ctx.arcTo(x, y, x + w, y, radius);
-        ctx.closePath();
-        ctx.clip();
+      function syncPosterEditorUI() {
+        const card = getSelectedCard();
+        const editor = $('posterCardEditor');
+        if (!card) {
+          editor.classList.add('opacity-50');
+          return;
+        }
+        editor.classList.remove('opacity-50');
+        const idx = posterState.cards.indexOf(card) + 1;
+        $('posterSelectedLabel').textContent = `Kartu #${idx}`;
+        $('posterTitleInput').value = card.title;
+        $('posterArtistInput').value = card.artist;
+        $('posterWidthRange').value = String(Math.round(card.width));
+        $('posterWidthVal').textContent = `${Math.round(card.width)} px`;
+        $('posterRotateRange').value = String(Math.round(card.rotate));
+        $('posterRotateVal').textContent = `${Math.round(card.rotate)}°`;
+        $('posterTiltXRange').value = String(Math.round(card.tiltX));
+        $('posterTiltXVal').textContent = `${Math.round(card.tiltX)}°`;
+        $('posterTiltYRange').value = String(Math.round(card.tiltY));
+        $('posterTiltYVal').textContent = `${Math.round(card.tiltY)}°`;
+      }
 
+      function applyPosterLayout(layoutName) {
+        posterState.layout = layoutName;
+        const n = posterState.cards.length;
+        posterState.cards.forEach((c, i) => {
+          if (layoutName === 'tunggal') {
+            c.x = 540 + (i - (n - 1) / 2) * 35;
+            c.y = 920 + (i - (n - 1) / 2) * 25;
+            c.width = i === n - 1 ? 620 : 480;
+            c.rotate = 0;
+            c.tiltX = 0;
+            c.tiltY = 0;
+          } else if (layoutName === 'tumpuk') {
+            c.x = 540 + (i - (n - 1) / 2) * 140;
+            c.y = 910 + (i - (n - 1) / 2) * 90;
+            c.width = 430;
+            c.rotate = (i - (n - 1) / 2) * 10;
+            c.tiltX = (i - (n - 1) / 2) * 8;
+            c.tiltY = 0;
+          } else if (layoutName === 'galeri') {
+            const cols = n === 1 ? 1 : 2;
+            const row = Math.floor(i / cols);
+            const col = i % cols;
+            const totalRows = Math.ceil(n / cols);
+            c.x = cols === 1 ? 540 : col === 0 ? 310 : 770;
+            c.y = 920 + (row - (totalRows - 1) / 2) * 520;
+            c.width = 360;
+            c.rotate = 0;
+            c.tiltX = 0;
+            c.tiltY = 0;
+          } else {
+            // lingkar (default duo 3D from video)
+            const spread = n === 1 ? 0 : 230;
+            const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+            c.x = 540 + t * spread;
+            c.y = 920 + Math.abs(t) * -15;
+            c.width = n > 2 ? 340 : 396;
+            c.rotate = t * 3;
+            c.tiltX = t * 18;
+            c.tiltY = 0;
+          }
+        });
+        document.querySelectorAll('.poster-layout-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-playout') === layoutName;
+          btn.classList.toggle('bg-[#FFE600]', active);
+          btn.classList.toggle('bg-white', !active);
+        });
+        syncPosterEditorUI();
+        renderPosterCanvas(true);
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawSparkle(ctx, x, y, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(0, 0, size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size);
+        ctx.quadraticCurveTo(0, 0, -size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCoverFit(ctx, image, x, y, w, h, radius) {
+        ctx.save();
+        drawRoundedRectPath(ctx, x, y, w, h, radius);
+        ctx.clip();
         const imgRatio = image.width / image.height;
         const boxRatio = w / h;
-        let sx, sy, sw, sh;
+        let sx = 0, sy = 0, sw = image.width, sh = image.height;
         if (imgRatio > boxRatio) {
-          sh = image.height;
-          sw = sh * boxRatio;
+          sw = image.height * boxRatio;
           sx = (image.width - sw) / 2;
-          sy = 0;
         } else {
-          sw = image.width;
-          sh = sw / boxRatio;
-          sx = 0;
+          sh = image.width / boxRatio;
           sy = (image.height - sh) / 2;
         }
         ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
         ctx.restore();
       }
+
+      function drawGlassMusicCard(ctx, card, theme, isSelected, showSelection) {
+        const w = card.width;
+        const h = w * 1.38;
+        const r = Math.max(22, w * 0.085);
+
+        const rad = (card.rotate * Math.PI) / 180;
+        const tiltXRad = (card.tiltX * Math.PI) / 180;
+        const tiltYRad = (card.tiltY * Math.PI) / 180;
+        const scaleX = Math.max(0.55, Math.cos(tiltXRad));
+        const scaleY = Math.max(0.65, Math.cos(tiltYRad));
+        const skewY = Math.sin(tiltXRad) * 0.22;
+        const skewX = Math.sin(tiltYRad) * 0.18;
+
+        ctx.save();
+        ctx.translate(card.x, card.y);
+        ctx.rotate(rad);
+        ctx.transform(scaleX, skewY, skewX, scaleY, 0, 0);
+
+        // Ambient glow behind card
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.62)';
+        ctx.shadowBlur = 70;
+        ctx.shadowOffsetY = 30;
+        drawRoundedRectPath(ctx, -w / 2, -h / 2, w, h, r);
+        ctx.fillStyle = theme.glass;
+        ctx.fill();
+        ctx.restore();
+
+        // Subtle inner sheen gradient
+        const sheen = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.20)');
+        sheen.addColorStop(0.35, 'rgba(255,255,255,0.04)');
+        sheen.addColorStop(1, 'rgba(255,255,255,0.12)');
+        drawRoundedRectPath(ctx, -w / 2, -h / 2, w, h, r);
+        ctx.fillStyle = sheen;
+        ctx.fill();
+
+        // Glossy glass border
+        ctx.lineWidth = Math.max(2.5, w * 0.008);
+        ctx.strokeStyle = theme.stroke;
+        ctx.stroke();
+
+        // Corner sparkles (Auvalys vibe)
+        drawSparkle(ctx, -w / 2 + 12, -h / 2 + 12, Math.max(12, w * 0.04), 'rgba(255,255,255,0.92)');
+        drawSparkle(ctx, w / 2 - 14, -h / 2 + 16, Math.max(10, w * 0.032), 'rgba(255,255,255,0.85)');
+
+        // Cover art square inside card
+        const pad = w * 0.075;
+        const artSize = w - pad * 2;
+        const artX = -artSize / 2;
+        const artY = -h / 2 + pad;
+        if (card.img) {
+          drawCoverFit(ctx, card.img, artX, artY, artSize, artSize, r * 0.65);
+        } else {
+          drawRoundedRectPath(ctx, artX, artY, artSize, artSize, r * 0.65);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          // Minimal equalizer / music icon placeholder
+          const barW = artSize * 0.065;
+          const gap = barW * 0.9;
+          const heights = [0.22, 0.38, 0.5, 0.34, 0.24];
+          const totalW = heights.length * barW + (heights.length - 1) * gap;
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          heights.forEach((hf, idx) => {
+            const bh = artSize * hf;
+            const bx = -totalW / 2 + idx * (barW + gap);
+            const by = artY + artSize / 2 - bh / 2;
+            drawRoundedRectPath(ctx, bx, by, barW, bh, barW / 2);
+            ctx.fill();
+          });
+        }
+
+        // Track title & artist
+        const textX = -w / 2 + pad;
+        const titleY = artY + artSize + w * 0.105;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = theme.text;
+        ctx.font = `700 ${Math.round(w * 0.064)}px "Space Grotesk", sans-serif`;
+        const maxTextW = artSize - w * 0.06;
+        let titleTxt = String(card.title || 'Untitled');
+        while (ctx.measureText(titleTxt).width > maxTextW && titleTxt.length > 3) {
+          titleTxt = titleTxt.slice(0, -2) + '…';
+        }
+        ctx.fillText(titleTxt, textX, titleY);
+
+        ctx.fillStyle = theme.sub;
+        ctx.font = `500 ${Math.round(w * 0.044)}px "Space Grotesk", sans-serif`;
+        let artistTxt = String(card.artist || 'Unknown');
+        while (ctx.measureText(artistTxt).width > maxTextW && artistTxt.length > 3) {
+          artistTxt = artistTxt.slice(0, -2) + '…';
+        }
+        ctx.fillText(artistTxt, textX, titleY + w * 0.062);
+
+        // Progress bar
+        const barY = titleY + w * 0.125;
+        const barH = Math.max(4, w * 0.012);
+        drawRoundedRectPath(ctx, textX, barY, artSize, barH, barH / 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fill();
+        drawRoundedRectPath(ctx, textX, barY, artSize * (card.progress || 0.45), barH, barH / 2);
+        ctx.fillStyle = theme.text;
+        ctx.fill();
+
+        // Minimal playback controls (prev, pause, next)
+        const ctrlY = barY + w * 0.105;
+        const iconR = w * 0.026;
+        ctx.fillStyle = theme.text;
+        // pause bars center
+        ctx.fillRect(-iconR * 0.55, ctrlY - iconR * 0.9, iconR * 0.35, iconR * 1.8);
+        ctx.fillRect(iconR * 0.2, ctrlY - iconR * 0.9, iconR * 0.35, iconR * 1.8);
+        // prev triangle
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.16, ctrlY);
+        ctx.lineTo(-w * 0.11, ctrlY - iconR * 0.75);
+        ctx.lineTo(-w * 0.11, ctrlY + iconR * 0.75);
+        ctx.closePath();
+        ctx.fill();
+        // next triangle
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, ctrlY);
+        ctx.lineTo(w * 0.11, ctrlY - iconR * 0.75);
+        ctx.lineTo(w * 0.11, ctrlY + iconR * 0.75);
+        ctx.closePath();
+        ctx.fill();
+
+        // Dashed selection border while editing
+        if (showSelection && isSelected) {
+          ctx.save();
+          ctx.setLineDash([14, 10]);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+          drawRoundedRectPath(ctx, -w / 2 - 14, -h / 2 - 14, w + 28, h + 28, r + 10);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function renderPosterCanvas(showSelection = true) {
+        const canvas = $('posterCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const theme = POSTER_THEMES[posterState.theme] || POSTER_THEMES.konser;
+
+        // Atmospheric gradient background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, POSTER_H);
+        theme.bg.forEach((c, i) => bgGrad.addColorStop(i / (theme.bg.length - 1 || 1), c));
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, POSTER_W, POSTER_H);
+
+        // Ambient glows anchored behind first two cards
+        const c0 = posterState.cards[0];
+        const c1 = posterState.cards[1] || c0;
+        if (c0) {
+          const g1 = ctx.createRadialGradient(c0.x, c0.y, 40, c0.x, c0.y, 560);
+          g1.addColorStop(0, theme.glow1);
+          g1.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, POSTER_W, POSTER_H);
+        }
+        if (c1) {
+          const g2 = ctx.createRadialGradient(c1.x, c1.y, 40, c1.x, c1.y, 560);
+          g2.addColorStop(0, theme.glow2);
+          g2.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, POSTER_W, POSTER_H);
+        }
+
+        // Draw cards in order
+        posterState.cards.forEach((card) => {
+          drawGlassMusicCard(ctx, card, theme, card.id === posterState.selectedId, showSelection);
+        });
+
+        // Bottom watermark logo pill
+        const wm = String(posterState.watermark || '').trim();
+        if (wm) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.font = '700 40px "Space Grotesk", sans-serif';
+          ctx.fillText(`♪  ${wm}`, POSTER_W / 2, POSTER_H - 130);
+          ctx.restore();
+        }
+      }
+
+      function getCanvasPoint(e) {
+        const canvas = $('posterCanvas');
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * POSTER_W,
+          y: ((clientY - rect.top) / rect.height) * POSTER_H,
+        };
+      }
+
+      function hitTestCard(pt) {
+        for (let i = posterState.cards.length - 1; i >= 0; i--) {
+          const c = posterState.cards[i];
+          const hw = c.width * 0.55;
+          const hh = c.width * 1.38 * 0.55;
+          if (Math.abs(pt.x - c.x) <= hw && Math.abs(pt.y - c.y) <= hh) {
+            return c;
+          }
+        }
+        return null;
+      }
+
+      function onPosterPointerDown(e) {
+        const pt = getCanvasPoint(e);
+        const hit = hitTestCard(pt);
+        if (!hit) return;
+        e.preventDefault();
+        posterState.selectedId = hit.id;
+        posterState.dragging = true;
+        posterState.dragOffsetX = hit.x - pt.x;
+        posterState.dragOffsetY = hit.y - pt.y;
+        syncPosterEditorUI();
+        renderPosterCanvas(true);
+      }
+
+      function onPosterPointerMove(e) {
+        if (!posterState.dragging) return;
+        const card = getSelectedCard();
+        if (!card) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        card.x = Math.max(80, Math.min(POSTER_W - 80, pt.x + posterState.dragOffsetX));
+        card.y = Math.max(120, Math.min(POSTER_H - 200, pt.y + posterState.dragOffsetY));
+        renderPosterCanvas(true);
+      }
+
+      function onPosterPointerUp() {
+        posterState.dragging = false;
+      }
+
+      const posterCanvasEl = $('posterCanvas');
+      posterCanvasEl.addEventListener('mousedown', onPosterPointerDown);
+      window.addEventListener('mousemove', onPosterPointerMove);
+      window.addEventListener('mouseup', onPosterPointerUp);
+      posterCanvasEl.addEventListener('touchstart', onPosterPointerDown, { passive: false });
+      window.addEventListener('touchmove', onPosterPointerMove, { passive: false });
+      window.addEventListener('touchend', onPosterPointerUp);
 
       function loadImageEl(src) {
         return new Promise((resolve, reject) => {
@@ -2067,166 +2441,212 @@
         });
       }
 
-      $('posterCoverFile').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) {
-          posterUploadedDataUrl = null;
+      document.querySelectorAll('.poster-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          posterState.theme = btn.getAttribute('data-ptheme') || 'konser';
+          renderPosterCanvas(true);
+        });
+      });
+
+      document.querySelectorAll('.poster-layout-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPosterLayout(btn.getAttribute('data-playout') || 'lingkar');
+        });
+      });
+
+      $('posterShuffleBtn').addEventListener('click', () => {
+        posterState.cards.forEach((c) => {
+          c.x = 260 + Math.random() * 560;
+          c.y = 520 + Math.random() * 760;
+          c.rotate = Math.round((Math.random() - 0.5) * 28);
+          c.tiltX = Math.round((Math.random() - 0.5) * 40);
+          c.tiltY = Math.round((Math.random() - 0.5) * 18);
+        });
+        syncPosterEditorUI();
+        renderPosterCanvas(true);
+      });
+
+      $('posterAddCardBtn').addEventListener('click', () => {
+        $('posterErrorBox').classList.add('hidden');
+        if (posterState.cards.length >= 6) {
+          $('posterErrorBox').textContent = 'Maksimal 6 kartu dalam satu poster.';
+          $('posterErrorBox').classList.remove('hidden');
           return;
         }
+        const id = `c${posterState.nextId++}`;
+        posterState.cards.push({
+          id,
+          title: `Track ${posterState.cards.length + 1}`,
+          artist: 'Artist',
+          x: 540,
+          y: 920,
+          width: 396,
+          rotate: 0,
+          tiltX: 0,
+          tiltY: 0,
+          img: null,
+          progress: 0.35 + Math.random() * 0.4,
+        });
+        posterState.selectedId = id;
+        applyPosterLayout(posterState.layout);
+      });
+
+      $('posterBringFrontBtn').addEventListener('click', () => {
+        const idx = posterState.cards.findIndex((c) => c.id === posterState.selectedId);
+        if (idx >= 0 && idx < posterState.cards.length - 1) {
+          const [card] = posterState.cards.splice(idx, 1);
+          posterState.cards.push(card);
+          syncPosterEditorUI();
+          renderPosterCanvas(true);
+        }
+      });
+
+      $('posterStraightenBtn').addEventListener('click', () => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.rotate = 0;
+        card.tiltX = 0;
+        card.tiltY = 0;
+        syncPosterEditorUI();
+        renderPosterCanvas(true);
+      });
+
+      $('posterDeleteCardBtn').addEventListener('click', () => {
+        if (posterState.cards.length <= 1) {
+          $('posterErrorBox').textContent = 'Minimal 1 kartu harus tersisa.';
+          $('posterErrorBox').classList.remove('hidden');
+          return;
+        }
+        posterState.cards = posterState.cards.filter((c) => c.id !== posterState.selectedId);
+        posterState.selectedId = posterState.cards[0].id;
+        syncPosterEditorUI();
+        renderPosterCanvas(true);
+      });
+
+      $('posterTitleInput').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.title = e.target.value;
+        renderPosterCanvas(true);
+      });
+
+      $('posterArtistInput').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.artist = e.target.value;
+        renderPosterCanvas(true);
+      });
+
+      $('posterWidthRange').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.width = parseInt(e.target.value, 10) || 396;
+        $('posterWidthVal').textContent = `${card.width} px`;
+        renderPosterCanvas(true);
+      });
+
+      $('posterRotateRange').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.rotate = parseInt(e.target.value, 10) || 0;
+        $('posterRotateVal').textContent = `${card.rotate}°`;
+        renderPosterCanvas(true);
+      });
+
+      $('posterTiltXRange').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.tiltX = parseInt(e.target.value, 10) || 0;
+        $('posterTiltXVal').textContent = `${card.tiltX}°`;
+        renderPosterCanvas(true);
+      });
+
+      $('posterTiltYRange').addEventListener('input', (e) => {
+        const card = getSelectedCard();
+        if (!card) return;
+        card.tiltY = parseInt(e.target.value, 10) || 0;
+        $('posterTiltYVal').textContent = `${card.tiltY}°`;
+        renderPosterCanvas(true);
+      });
+
+      $('posterWatermarkInput').addEventListener('input', (e) => {
+        posterState.watermark = e.target.value;
+        renderPosterCanvas(true);
+      });
+
+      $('posterCoverFile').addEventListener('change', (e) => {
+        $('posterErrorBox').classList.add('hidden');
+        const file = e.target.files?.[0];
+        const card = getSelectedCard();
+        if (!file || !card) return;
         if (file.size > 4 * 1024 * 1024) {
           $('posterErrorBox').textContent = 'Ukuran gambar cover maksimal 4 MB.';
           $('posterErrorBox').classList.remove('hidden');
           e.target.value = '';
-          posterUploadedDataUrl = null;
           return;
         }
         const reader = new FileReader();
-        reader.onload = () => {
-          posterUploadedDataUrl = typeof reader.result === 'string' ? reader.result : null;
+        reader.onload = async () => {
+          try {
+            card.img = await loadImageEl(String(reader.result));
+            renderPosterCanvas(true);
+          } catch {
+            $('posterErrorBox').textContent = 'File gambar tidak dapat dibaca.';
+            $('posterErrorBox').classList.remove('hidden');
+          }
         };
         reader.readAsDataURL(file);
       });
 
-      $('posterGenerateBtn').addEventListener('click', async () => {
+      $('posterLoadCoverBtn').addEventListener('click', async () => {
         $('posterErrorBox').classList.add('hidden');
-        const title = $('posterTitleInput').value.trim();
-        const artist = $('posterArtistInput').value.trim();
-        const lyricLine = $('posterLyricInput').value.trim();
-        const themeName = $('posterThemeSelect').value;
-        const watermark = $('posterWatermarkInput').value.trim() || 'AmbaDer • ambader.web.id';
+        const card = getSelectedCard();
         const coverUrl = $('posterCoverUrlInput').value.trim();
-
-        if (!title || !artist) {
-          $('posterErrorBox').textContent = 'Judul lagu dan nama artis wajib diisi.';
+        if (!card || !coverUrl || !/^https?:\/\//i.test(coverUrl)) {
+          $('posterErrorBox').textContent = 'Masukkan URL cover HTTPS yang valid.';
           $('posterErrorBox').classList.remove('hidden');
           return;
         }
-
-        $('posterGenerateBtn').disabled = true;
+        $('posterLoadCoverBtn').disabled = true;
         try {
-          const theme = POSTER_THEMES[themeName] || POSTER_THEMES.midnight;
-          const W = 1080;
-          const H = 1920;
-          const canvas = $('posterCanvas');
-          const ctx = canvas.getContext('2d');
-
-          const grad = ctx.createLinearGradient(0, 0, W, H);
-          const colors = theme.bg.length > 1 ? theme.bg : [theme.bg[0], theme.bg[0]];
-          colors.forEach((c, i) => grad.addColorStop(i / (colors.length - 1 || 1), c));
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, W, H);
-
-          const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.75);
-          vig.addColorStop(0, 'rgba(0,0,0,0)');
-          vig.addColorStop(1, 'rgba(0,0,0,0.35)');
-          ctx.fillStyle = vig;
-          ctx.fillRect(0, 0, W, H);
-
-          let coverDataUrl = posterUploadedDataUrl;
-          if (!coverDataUrl && coverUrl) {
-            if (!/^https?:\/\//i.test(coverUrl)) {
-              throw new Error('URL cover harus diawali http:// atau https://');
-            }
-            const res = await fetch('/api/poster-cover', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ url: coverUrl }),
-            });
-            const raw = await res.text();
-            let json;
-            try {
-              json = JSON.parse(raw);
-            } catch {
-              throw new Error(`Gagal memuat cover (HTTP ${res.status})`);
-            }
-            if (res.ok && json.success && isSafeDataImage(json.data?.dataUrl)) {
-              coverDataUrl = json.data.dataUrl;
-            } else {
-              throw new Error(json.error || 'Gagal memuat gambar cover dari URL.');
-            }
+          const res = await fetch('/api/poster-cover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: coverUrl }),
+          });
+          const raw = await res.text();
+          let json;
+          try {
+            json = JSON.parse(raw);
+          } catch {
+            throw new Error(`Gagal memuat cover (HTTP ${res.status})`);
           }
-
-          const coverSize = 760;
-          const coverX = (W - coverSize) / 2;
-          const coverY = 220;
-
-          let coverImg = null;
-          if (coverDataUrl) {
-            try {
-              coverImg = await loadImageEl(coverDataUrl);
-            } catch {
-              coverImg = null;
-            }
+          if (!res.ok || !json.success || !isSafeDataImage(json.data?.dataUrl)) {
+            throw new Error(json.error || 'Gagal memuat gambar cover.');
           }
-
-          if (coverImg) {
-            ctx.save();
-            ctx.shadowColor = 'rgba(0,0,0,0.5)';
-            ctx.shadowBlur = 60;
-            ctx.shadowOffsetY = 25;
-            drawPosterRoundedImage(ctx, coverImg, coverX, coverY, coverSize, coverSize, 32);
-            ctx.restore();
-          } else {
-            ctx.fillStyle = theme.placeholderBg;
-            ctx.beginPath();
-            if (typeof ctx.roundRect === 'function') {
-              ctx.roundRect(coverX, coverY, coverSize, coverSize, 32);
-            } else {
-              ctx.rect(coverX, coverY, coverSize, coverSize);
-            }
-            ctx.fill();
-            ctx.fillStyle = theme.text;
-            ctx.font = 'bold 96px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('♪', W / 2, coverY + coverSize / 2 + 32);
-          }
-
-          ctx.textAlign = 'center';
-          ctx.fillStyle = theme.text;
-          ctx.font = 'bold 64px "Space Grotesk", sans-serif';
-          const titleY = coverY + coverSize + 120;
-          const titleLines = wrapPosterText(ctx, title, W - 160).slice(0, 2);
-          titleLines.forEach((line, i) => ctx.fillText(line, W / 2, titleY + i * 74));
-
-          ctx.font = '500 40px "Space Grotesk", sans-serif';
-          ctx.fillStyle = theme.accent;
-          const artistY = titleY + titleLines.length * 74 + 50;
-          ctx.fillText(artist, W / 2, artistY);
-
-          if (lyricLine) {
-            ctx.font = 'italic 36px "Space Grotesk", sans-serif';
-            ctx.fillStyle = theme.lyric;
-            const lyricLines = wrapPosterText(ctx, `"${lyricLine}"`, W - 220).slice(0, 4);
-            const lyricStartY = artistY + 110;
-            lyricLines.forEach((line, i) => ctx.fillText(line, W / 2, lyricStartY + i * 48));
-          }
-
-          ctx.font = '28px "JetBrains Mono", monospace';
-          ctx.fillStyle = theme.wm;
-          ctx.textAlign = 'center';
-          ctx.fillText(watermark, W / 2, H - 60);
-
-          $('posterPreviewBox').classList.remove('hidden');
+          card.img = await loadImageEl(json.data.dataUrl);
+          $('posterCoverUrlInput').value = '';
+          renderPosterCanvas(true);
         } catch (err) {
-          $('posterErrorBox').textContent = err.message || 'Gagal membuat poster.';
+          $('posterErrorBox').textContent = err.message || 'Gagal memuat cover.';
           $('posterErrorBox').classList.remove('hidden');
         } finally {
-          $('posterGenerateBtn').disabled = false;
+          $('posterLoadCoverBtn').disabled = false;
         }
       });
 
       $('posterDownloadBtn').addEventListener('click', () => {
+        renderPosterCanvas(false);
         const canvas = $('posterCanvas');
-        const safeName = ($('posterTitleInput').value.trim() || 'AmbaDer_Poster')
-          .replace(/[^\w\s-]/g, '')
-          .trim()
-          .replace(/\s+/g, '_')
-          .slice(0, 40) || 'AmbaDer_Poster';
         const link = document.createElement('a');
-        link.download = `${safeName}_9x16.png`;
+        link.download = `AmbaDer_Poster_9x16.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
+        renderPosterCanvas(true);
       });
+
+      syncPosterEditorUI();
+      renderPosterCanvas(true);
 
       // ============================================================
       // PROFILE STALK (Roblox, GitHub, Pinterest, FF + Optional Keys)
