@@ -2325,7 +2325,16 @@
         const resultEl = $('extraResult');
         let previewAudio = null;
         let previewActiveBtn = null;
-        let previewActiveUrl = null;
+        let previewActiveKey = null;
+        const fullAudioCache = new Map();
+
+        function withInline(url) {
+          if (!url || typeof url !== 'string') return url;
+          if (url.includes('/api/v1/stream?') && !url.includes('inline=')) {
+            return `${url}&inline=1`;
+          }
+          return url;
+        }
 
         function stopPreview() {
           if (previewAudio) {
@@ -2334,25 +2343,23 @@
             previewAudio = null;
           }
           if (previewActiveBtn) {
+            previewActiveBtn.disabled = false;
             previewActiveBtn.textContent = 'Play';
             previewActiveBtn.classList.remove('bg-[#FF4D00]', 'text-white');
             previewActiveBtn.classList.add('bg-[#FFE600]', 'text-[#0D0D0D]');
           }
           previewActiveBtn = null;
-          previewActiveUrl = null;
+          previewActiveKey = null;
         }
 
-        function togglePreview(url, btn) {
-          if (!url) return;
-          if (previewActiveUrl === url && previewAudio) {
-            stopPreview();
-            return;
-          }
-          stopPreview();
-          const audio = new Audio(url);
+        function startAudio(playUrl, key, btn) {
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.src = withInline(playUrl);
           previewAudio = audio;
           previewActiveBtn = btn;
-          previewActiveUrl = url;
+          previewActiveKey = key;
+          btn.disabled = false;
           btn.textContent = 'Stop';
           btn.classList.remove('bg-[#FFE600]', 'text-[#0D0D0D]');
           btn.classList.add('bg-[#FF4D00]', 'text-white');
@@ -2362,15 +2369,60 @@
           audio.addEventListener('error', () => {
             if (previewAudio === audio) {
               stopPreview();
-              setStatus('Preview audio gagal diputar.', true);
+              setStatus('Audio gagal diputar.', true);
             }
           });
           audio.play().catch(() => {
             if (previewAudio === audio) {
               stopPreview();
-              setStatus('Browser memblokir pemutaran preview.', true);
+              setStatus('Browser memblokir pemutaran audio.', true);
             }
           });
+        }
+
+        async function toggleFullPlay(item, btn) {
+          const key = item.url || `${item.title} ${item.artist}`;
+          if (previewActiveKey === key && previewAudio) {
+            stopPreview();
+            return;
+          }
+          stopPreview();
+          previewActiveKey = key;
+          previewActiveBtn = btn;
+          btn.disabled = true;
+          btn.textContent = '...';
+
+          let audioUrl = fullAudioCache.get(key) || null;
+          if (!audioUrl) {
+            try {
+              const res = await fetch('/api/extra', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'apple_download', query: key }),
+              });
+              const json = await res.json().catch(() => ({}));
+              if (res.ok && json?.success && json.data?.audioUrl) {
+                audioUrl = json.data.audioUrl;
+                fullAudioCache.set(key, audioUrl);
+              }
+            } catch (_) {}
+          }
+
+          // Ignore if user clicked another song while loading
+          if (previewActiveBtn !== btn || previewActiveKey !== key) return;
+
+          if (!audioUrl) {
+            if (item.previewUrl) {
+              setStatus('Server lagu penuh sedang sibuk — memutar preview 30 detik.', false);
+              startAudio(item.previewUrl, key, btn);
+              return;
+            }
+            stopPreview();
+            setStatus('Gagal memuat lagu penuh.', true);
+            return;
+          }
+          statusEl.classList.add('hidden');
+          startAudio(audioUrl, key, btn);
         }
 
         function setStatus(msg, isErr) {
@@ -2513,12 +2565,10 @@
                 info.appendChild(makeEl('div', 'font-mono-tech text-[10px] text-neutral-600 truncate', `${it.artist} • ${it.album} • ${it.duration}`));
                 row.appendChild(info);
                 const actions = makeEl('div', 'flex items-center gap-1.5 shrink-0');
-                if (it.previewUrl) {
-                  const playBtn = makeEl('button', 'brutal-btn bg-[#FFE600] text-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Play');
-                  playBtn.type = 'button';
-                  playBtn.addEventListener('click', () => togglePreview(it.previewUrl, playBtn));
-                  actions.appendChild(playBtn);
-                }
+                const playBtn = makeEl('button', 'brutal-btn bg-[#FFE600] text-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Play');
+                playBtn.type = 'button';
+                playBtn.addEventListener('click', () => toggleFullPlay(it, playBtn));
+                actions.appendChild(playBtn);
                 const dlBtn = makeEl('button', 'brutal-btn bg-[#00E572] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Unduh');
                 dlBtn.type = 'button';
                 dlBtn.addEventListener('click', () => {
@@ -2548,7 +2598,8 @@
               if (d.audioUrl) {
                 const audio = document.createElement('audio');
                 audio.controls = true;
-                audio.src = d.audioUrl;
+                audio.preload = 'auto';
+                audio.src = withInline(d.audioUrl);
                 audio.className = 'w-full';
                 card.appendChild(audio);
                 card.appendChild(makeDownloadLink(d.audioUrl, `Download ${(d.ext || 'mp3').toUpperCase()}`, 'bg-[#00E572]'));
@@ -2561,7 +2612,8 @@
                 const video = document.createElement('video');
                 video.controls = true;
                 video.playsInline = true;
-                video.src = d.videoUrl;
+                video.preload = 'auto';
+                video.src = withInline(d.videoUrl);
                 video.className = 'w-full max-h-80 bg-black border-2 border-[#0D0D0D]';
                 card.appendChild(video);
               }
