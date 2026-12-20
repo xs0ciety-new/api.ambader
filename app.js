@@ -2288,6 +2288,7 @@
       // EXTRA TOOLS (Alight Motion, APK, Apple Music, Douyin)
       // ============================================================
       (function initExtraTools() {
+        const $ = (id) => document.getElementById(id);
         const tabs = {
           alightmotion: {
             label: 'Link Alight Motion',
