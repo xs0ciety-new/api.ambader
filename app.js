@@ -2323,6 +2323,55 @@
         const secWrap = $('extraSecondaryWrap');
         const statusEl = $('extraStatus');
         const resultEl = $('extraResult');
+        let previewAudio = null;
+        let previewActiveBtn = null;
+        let previewActiveUrl = null;
+
+        function stopPreview() {
+          if (previewAudio) {
+            try { previewAudio.pause(); } catch (_) {}
+            previewAudio.src = '';
+            previewAudio = null;
+          }
+          if (previewActiveBtn) {
+            previewActiveBtn.textContent = 'Play';
+            previewActiveBtn.classList.remove('bg-[#FF4D00]', 'text-white');
+            previewActiveBtn.classList.add('bg-[#FFE600]', 'text-[#0D0D0D]');
+          }
+          previewActiveBtn = null;
+          previewActiveUrl = null;
+        }
+
+        function togglePreview(url, btn) {
+          if (!url) return;
+          if (previewActiveUrl === url && previewAudio) {
+            stopPreview();
+            return;
+          }
+          stopPreview();
+          const audio = new Audio(url);
+          previewAudio = audio;
+          previewActiveBtn = btn;
+          previewActiveUrl = url;
+          btn.textContent = 'Stop';
+          btn.classList.remove('bg-[#FFE600]', 'text-[#0D0D0D]');
+          btn.classList.add('bg-[#FF4D00]', 'text-white');
+          audio.addEventListener('ended', () => {
+            if (previewAudio === audio) stopPreview();
+          });
+          audio.addEventListener('error', () => {
+            if (previewAudio === audio) {
+              stopPreview();
+              setStatus('Preview audio gagal diputar.', true);
+            }
+          });
+          audio.play().catch(() => {
+            if (previewAudio === audio) {
+              stopPreview();
+              setStatus('Browser memblokir pemutaran preview.', true);
+            }
+          });
+        }
 
         function setStatus(msg, isErr) {
           statusEl.textContent = msg;
@@ -2360,6 +2409,7 @@
           inputEl.placeholder = cfg.placeholder;
           submitBtn.textContent = cfg.btn;
           secWrap.classList.toggle('hidden', activeTab !== 'apple');
+          stopPreview();
           statusEl.classList.add('hidden');
           resultEl.classList.add('hidden');
           clearEl(resultEl);
@@ -2462,13 +2512,22 @@
                 info.appendChild(makeEl('div', 'font-bold text-xs truncate', it.title));
                 info.appendChild(makeEl('div', 'font-mono-tech text-[10px] text-neutral-600 truncate', `${it.artist} • ${it.album} • ${it.duration}`));
                 row.appendChild(info);
+                const actions = makeEl('div', 'flex items-center gap-1.5 shrink-0');
+                if (it.previewUrl) {
+                  const playBtn = makeEl('button', 'brutal-btn bg-[#FFE600] text-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Play');
+                  playBtn.type = 'button';
+                  playBtn.addEventListener('click', () => togglePreview(it.previewUrl, playBtn));
+                  actions.appendChild(playBtn);
+                }
                 const dlBtn = makeEl('button', 'brutal-btn bg-[#00E572] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Unduh');
                 dlBtn.type = 'button';
                 dlBtn.addEventListener('click', () => {
+                  stopPreview();
                   inputEl.value = it.url || `${it.title} ${it.artist}`;
                   runExtra('apple_download', it.url || `${it.title} ${it.artist}`);
                 });
-                row.appendChild(dlBtn);
+                actions.appendChild(dlBtn);
+                row.appendChild(actions);
                 resultEl.appendChild(row);
               });
             } else if (mode === 'apple_download') {
