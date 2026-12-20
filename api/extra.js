@@ -100,6 +100,7 @@ module.exports = async function handler(req, res) {
         d.items = d.items.map((it) => ({
           ...it,
           thumbUrl: it.thumbUrl ? absProxyUrl(backendUrl, it.thumbUrl) : null,
+          previewUrl: it.previewUrl ? absProxyUrl(backendUrl, it.previewUrl) : null,
         }));
       }
     }
