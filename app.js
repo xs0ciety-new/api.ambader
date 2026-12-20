@@ -599,6 +599,7 @@
         $('dokterPanel').classList.toggle('hidden', mode !== 'dokter');
         $('stalkPanel').classList.toggle('hidden', mode !== 'stalk');
         $('templateViralPanel').classList.toggle('hidden', mode !== 'templateviral');
+        $('extraPanel').classList.toggle('hidden', mode !== 'extra');
 
         if (mode === 'faceswap') {
           $('consoleActiveLabel').textContent = 'MODE: FACE SWAP AI';
@@ -621,6 +622,9 @@
           $('consoleActiveLabel').textContent = 'MODE: TEMPLATE VIRAL';
           $('detectedPlatformTag').textContent = 'UTILITY: TEMPLATE';
           initTemplateViralPanel();
+        } else if (mode === 'extra') {
+          $('consoleActiveLabel').textContent = 'MODE: EXTRA TOOLS';
+          $('detectedPlatformTag').textContent = 'UTILITY: EXTRA';
         } else {
           $('consoleActiveLabel').textContent = 'MODE: MEDIA DOWNLOADER';
           updatePlatformHighlight($('urlInput').value.trim());
@@ -647,6 +651,8 @@
       $('stalkBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
       $('menuTemplateViralBtn').addEventListener('click', () => switchConsoleMode('templateviral'));
       $('tvBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
+      $('menuExtraBtn').addEventListener('click', () => switchConsoleMode('extra'));
+      $('extraBackBtn').addEventListener('click', () => switchConsoleMode('downloader'));
 
       // ============================================================
       // TEMPLATE VIRAL (Browse, Preview, Job, Resolve & Import)
@@ -2278,4 +2284,257 @@
       }
 
       applyLang(getSavedLang());
+      // ============================================================
+      // EXTRA TOOLS (Alight Motion, APK, Apple Music, Douyin)
+      // ============================================================
+      (function initExtraTools() {
+        const tabs = {
+          alightmotion: {
+            label: 'Link Alight Motion',
+            placeholder: 'https://alight.link/...',
+            btn: 'Ambil Preset',
+            mode: 'alightmotion',
+          },
+          apk: {
+            label: 'Nama App / Package ID / Link Play Store',
+            placeholder: 'whatsapp atau com.whatsapp',
+            btn: 'Cari APK',
+            mode: 'apk',
+          },
+          apple: {
+            label: 'Judul Lagu atau Link Apple Music',
+            placeholder: 'menuju senja atau https://music.apple.com/...',
+            btn: 'Cari Lagu',
+            mode: 'apple_search',
+          },
+          douyin: {
+            label: 'Link Douyin (TikTok China)',
+            placeholder: 'https://v.douyin.com/...',
+            btn: 'Ambil Media',
+            mode: 'douyin',
+          },
+        };
+
+        let activeTab = 'alightmotion';
+        const inputEl = $('extraInput');
+        const labelEl = $('extraInputLabel');
+        const submitBtn = $('extraSubmitBtn');
+        const secWrap = $('extraSecondaryWrap');
+        const statusEl = $('extraStatus');
+        const resultEl = $('extraResult');
+
+        function setStatus(msg, isErr) {
+          statusEl.textContent = msg;
+          statusEl.classList.remove('hidden', 'bg-red-100', 'bg-[#FFFDF0]', 'bg-emerald-100');
+          statusEl.classList.add(isErr ? 'bg-red-100' : 'bg-[#FFFDF0]');
+        }
+
+        function clearEl(el) {
+          while (el.firstChild) el.removeChild(el.firstChild);
+        }
+
+        function makeEl(tag, cls, text) {
+          const el = document.createElement(tag);
+          if (cls) el.className = cls;
+          if (text !== undefined && text !== null) el.textContent = String(text);
+          return el;
+        }
+
+        function makeDownloadLink(href, label, bgClass) {
+          const a = makeEl(
+            'a',
+            `brutal-btn ${bgClass || 'bg-[#FFE600]'} hover:bg-[#0D0D0D] hover:text-white px-3.5 py-2 text-xs font-mono-tech font-bold uppercase inline-flex items-center gap-1.5`,
+            label
+          );
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          return a;
+        }
+
+        function selectTab(name) {
+          activeTab = tabs[name] ? name : 'alightmotion';
+          const cfg = tabs[activeTab];
+          labelEl.textContent = cfg.label;
+          inputEl.placeholder = cfg.placeholder;
+          submitBtn.textContent = cfg.btn;
+          secWrap.classList.toggle('hidden', activeTab !== 'apple');
+          statusEl.classList.add('hidden');
+          resultEl.classList.add('hidden');
+          clearEl(resultEl);
+
+          document.querySelectorAll('.extra-tab-btn').forEach((b) => {
+            const on = b.dataset.extraTab === activeTab;
+            b.classList.toggle('bg-[#FFE600]', on);
+            b.classList.toggle('bg-white', !on);
+          });
+        }
+
+        document.querySelectorAll('.extra-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectTab(btn.dataset.extraTab));
+        });
+
+        async function runExtra(mode, overrideQuery) {
+          const query = String(overrideQuery !== undefined ? overrideQuery : inputEl.value || '').trim();
+          if (!query) {
+            setStatus('Isi input/link terlebih dahulu.', true);
+            return;
+          }
+          setStatus('Memproses permintaan...', false);
+          resultEl.classList.add('hidden');
+          clearEl(resultEl);
+          submitBtn.disabled = true;
+
+          try {
+            const res = await fetch('/api/extra', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ mode, query }),
+            });
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok || !json.success) {
+              throw new Error(json.error || `Gagal (HTTP ${res.status})`);
+            }
+
+            const d = json.data || {};
+            statusEl.classList.add('hidden');
+            resultEl.classList.remove('hidden');
+
+            if (mode === 'alightmotion') {
+              const card = makeEl('div', 'bg-white border-[3px] border-[#0D0D0D] p-4 space-y-3');
+              card.appendChild(makeEl('div', 'font-bold text-sm uppercase', d.title || 'Alight Motion Preset'));
+              card.appendChild(makeEl('div', 'font-mono-tech text-[11px] text-neutral-600', d.filename || 'preset.zip'));
+              if (d.downloadUrl) card.appendChild(makeDownloadLink(d.downloadUrl, 'Download Preset (.ZIP)'));
+              resultEl.appendChild(card);
+            } else if (mode === 'apk') {
+              const card = makeEl('div', 'bg-white border-[3px] border-[#0D0D0D] p-4 space-y-3');
+              const top = makeEl('div', 'flex items-center gap-3');
+              if (d.iconUrl) {
+                const img = document.createElement('img');
+                img.src = d.iconUrl;
+                img.alt = d.title || 'APK icon';
+                img.className = 'w-14 h-14 border-2 border-[#0D0D0D] object-cover bg-[#F4F1EA] shrink-0';
+                top.appendChild(img);
+              }
+              const meta = makeEl('div', 'min-w-0');
+              meta.appendChild(makeEl('div', 'font-bold text-sm uppercase truncate', d.title || d.package));
+              meta.appendChild(makeEl('div', 'font-mono-tech text-[11px] text-neutral-600 truncate', `${d.package} • v${d.version} (${d.sizeFormatted})`));
+              top.appendChild(meta);
+              card.appendChild(top);
+
+              const grid = makeEl('div', 'grid grid-cols-2 gap-1.5 font-mono-tech text-[11px]');
+              [
+                ['Developer', d.developer],
+                ['Rating', d.rating],
+                ['Unduhan', d.installs],
+                ['Min SDK', d.minSdk],
+                ['Keamanan', d.security],
+                ['Update', d.updated],
+              ].forEach(([k, v]) => {
+                const cell = makeEl('div', 'bg-[#F4F1EA] border border-[#0D0D0D] px-2 py-1 truncate');
+                cell.textContent = `${k}: ${v || '-'}`;
+                grid.appendChild(cell);
+              });
+              card.appendChild(grid);
+
+              if (d.md5 && d.md5 !== '-') {
+                card.appendChild(makeEl('div', 'font-mono-tech text-[10px] text-neutral-600 break-all', `MD5: ${d.md5}`));
+              }
+              if (d.downloadUrl) card.appendChild(makeDownloadLink(d.downloadUrl, `Download APK (${d.sizeFormatted})`, 'bg-[#00E572]'));
+              resultEl.appendChild(card);
+            } else if (mode === 'apple_search') {
+              const items = Array.isArray(d.items) ? d.items : [];
+              if (!items.length) {
+                setStatus('Lagu tidak ditemukan.', true);
+                return;
+              }
+              items.forEach((it) => {
+                const row = makeEl('div', 'bg-white border-2 border-[#0D0D0D] p-2.5 flex items-center gap-3');
+                if (it.thumbUrl) {
+                  const img = document.createElement('img');
+                  img.src = it.thumbUrl;
+                  img.alt = it.title || 'Cover';
+                  img.className = 'w-12 h-12 border-2 border-[#0D0D0D] object-cover shrink-0';
+                  row.appendChild(img);
+                }
+                const info = makeEl('div', 'min-w-0 flex-1');
+                info.appendChild(makeEl('div', 'font-bold text-xs truncate', it.title));
+                info.appendChild(makeEl('div', 'font-mono-tech text-[10px] text-neutral-600 truncate', `${it.artist} • ${it.album} • ${it.duration}`));
+                row.appendChild(info);
+                const dlBtn = makeEl('button', 'brutal-btn bg-[#00E572] hover:bg-[#0D0D0D] hover:text-white px-2.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase shrink-0', 'Unduh');
+                dlBtn.type = 'button';
+                dlBtn.addEventListener('click', () => {
+                  inputEl.value = it.url || `${it.title} ${it.artist}`;
+                  runExtra('apple_download', it.url || `${it.title} ${it.artist}`);
+                });
+                row.appendChild(dlBtn);
+                resultEl.appendChild(row);
+              });
+            } else if (mode === 'apple_download') {
+              const card = makeEl('div', 'bg-white border-[3px] border-[#0D0D0D] p-4 space-y-3');
+              const top = makeEl('div', 'flex items-center gap-3');
+              if (d.coverUrl) {
+                const img = document.createElement('img');
+                img.src = d.coverUrl;
+                img.alt = d.title || 'Cover';
+                img.className = 'w-16 h-16 border-2 border-[#0D0D0D] object-cover shrink-0';
+                top.appendChild(img);
+              }
+              const meta = makeEl('div', 'min-w-0');
+              meta.appendChild(makeEl('div', 'font-bold text-sm truncate', d.title));
+              meta.appendChild(makeEl('div', 'font-mono-tech text-[11px] text-neutral-600 truncate', `${d.artist} • ${d.album} • ${d.duration}`));
+              top.appendChild(meta);
+              card.appendChild(top);
+              if (d.audioUrl) {
+                const audio = document.createElement('audio');
+                audio.controls = true;
+                audio.src = d.audioUrl;
+                audio.className = 'w-full';
+                card.appendChild(audio);
+                card.appendChild(makeDownloadLink(d.audioUrl, `Download ${(d.ext || 'mp3').toUpperCase()}`, 'bg-[#00E572]'));
+              }
+              resultEl.appendChild(card);
+            } else if (mode === 'douyin') {
+              const card = makeEl('div', 'bg-white border-[3px] border-[#0D0D0D] p-4 space-y-3');
+              card.appendChild(makeEl('div', 'font-bold text-sm', d.title || 'Douyin Media'));
+              if (d.videoUrl) {
+                const video = document.createElement('video');
+                video.controls = true;
+                video.playsInline = true;
+                video.src = d.videoUrl;
+                video.className = 'w-full max-h-80 bg-black border-2 border-[#0D0D0D]';
+                card.appendChild(video);
+              }
+              const actions = makeEl('div', 'flex flex-wrap gap-2');
+              if (d.videoUrl) actions.appendChild(makeDownloadLink(d.videoUrl, 'Download Video (MP4)', 'bg-[#FFE600]'));
+              if (d.audioUrl) actions.appendChild(makeDownloadLink(d.audioUrl, 'Download Audio (MP3)', 'bg-[#00E572]'));
+              card.appendChild(actions);
+              resultEl.appendChild(card);
+            }
+          } catch (err) {
+            setStatus(err.message || 'Terjadi kesalahan.', true);
+          } finally {
+            submitBtn.disabled = false;
+          }
+        }
+
+        submitBtn.addEventListener('click', () => {
+          const cfg = tabs[activeTab];
+          const val = inputEl.value.trim();
+          const mode =
+            activeTab === 'apple' && /^https?:\/\/music\.apple\.com\//i.test(val)
+              ? 'apple_download'
+              : cfg.mode;
+          runExtra(mode);
+        });
+        $('extraAppleSearchBtn').addEventListener('click', () => runExtra('apple_search'));
+        $('extraAppleDlBtn').addEventListener('click', () => runExtra('apple_download'));
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitBtn.click();
+          }
+        });
+      })();
+
     })();
